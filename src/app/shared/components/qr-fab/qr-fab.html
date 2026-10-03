@@ -1,0 +1,74 @@
+<button
+  type="button"
+  class="qr-fab-btn"
+  (click)="openModal()"
+  [attr.aria-label]="fabLabel()"
+  [attr.aria-expanded]="isOpen()"
+  aria-controls="qr-modal-dialog"
+  title="Partager le site (QR Code)"
+>
+  <svg class="qr-fab-btn__icon" viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
+    <!-- QR code icon -->
+    <path
+      d="M2 2h8v8H2V2zm2 2v4h4V4H4zm1 1h2v2H5V5zm9-3h8v8h-8V2zm2 2v4h4V4h-4zm1 1h2v2h-2V5zM2 14h8v8H2v-8zm2 2v4h4v-4H4zm1 1h2v2H5v-2zm10-1h3v2h-3v-2zm3 3h3v4h-3v-4zm-3 2h2v2h-2v-2zm-3-4h2v2h-2v-2zm5-2h2v2h-2v-2zm-5 5h2v3h-2v-3z" />
+  </svg>
+</button>
+
+@if (isOpen()) {
+  <div
+    class="qr-modal-backdrop"
+    (click)="onBackdropClick($event)"
+    role="presentation"
+  >
+    <div
+      id="qr-modal-dialog"
+      class="qr-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="qr-modal-title"
+    >
+      <header class="qr-modal__header">
+        <h2 id="qr-modal-title" class="qr-modal__title">Scanner pour visiter le site</h2>
+        <button
+          type="button"
+          class="qr-modal__close-btn"
+          (click)="closeModal()"
+          aria-label="Fermer la modale"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path
+              d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="qr-modal__body">
+        <div class="qr-modal__code-container">
+          <app-qr-code
+            [value]="effectiveUrl()"
+            [size]="220"
+            [color]="'#1f1714'"
+            [bgColor]="'#ffffff'"
+            alt="QR Code menant vers le site de la troupe K.A.O.S."
+          />
+        </div>
+
+        <p class="qr-modal__url" [title]="effectiveUrl()">{{ effectiveUrl() }}</p>
+
+        <div class="qr-modal__actions">
+          <button
+            type="button"
+            class="button button--primary qr-modal__copy-btn"
+            (click)="copyUrl()"
+          >
+            @if (copied()) {
+              <span>✓ Lien copié !</span>
+            } @else {
+              <span>Copier le lien</span>
+            }
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

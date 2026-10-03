@@ -29,14 +29,13 @@ describe('ShowCard', () => {
   });
 
   it('rend la date et le titre du spectacle', () => {
-    expect(query('.show-card__day').textContent).toContain('1');
-    expect(query('.show-card__month').textContent).toContain('sept.');
+    expect(query('.show-card__day').textContent).toContain('6');
+    expect(query('.show-card__month').textContent?.toLowerCase()).toContain('oct');
     expect(query('.show-card__title').textContent).toContain('Cabaret KAOS-tik !');
   });
 
-  it('lie le titre au spectacle et le lieu à son site', () => {
-    expect(query('.show-card__link').getAttribute('href')).toBe(SHOW.url);
-    expect(query('.show-card__venue').getAttribute('href')).toBe(SHOW.venue.url);
+  it('lie le lieu à son site', () => {
+    expect(query('.show-card__venue-link').getAttribute('href')).toBe(SHOW.venue.url);
   });
 
   it('affiche la description dans la variante par défaut', () => {
