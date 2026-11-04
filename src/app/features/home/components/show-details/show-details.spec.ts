@@ -4,6 +4,7 @@ import { LOCALE_ID } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { Show } from '../../../../core/shows/show';
+import { toICalendar } from '../../../../core/shows/show-calendar';
 import { ShowDetails } from './show-details';
 
 const SHOW: Show = {
@@ -174,9 +175,65 @@ describe('ShowDetails', () => {
       expect(link.rel).toBe('noopener noreferrer');
       expect(link.getAttribute('aria-label')).toContain('(nouvelle fenêtre)');
     });
+  });
 
-    it("réserve l'emplacement des actions", () => {
-      expect(query('.show-details__actions')).toBeTruthy();
+  describe('ajout à l’agenda', () => {
+    const OBJECT_URL = 'blob:http://localhost/kaos-ics';
+    const button = () => query<HTMLButtonElement>('.show-details__actions .button--primary');
+
+    let createObjectURL: ReturnType<typeof vi.fn<(blob: Blob) => string>>;
+    let revokeObjectURL: ReturnType<typeof vi.fn<(url: string) => void>>;
+    let clickedLinks: HTMLAnchorElement[];
+
+    beforeEach(() => {
+      // Seule l'horloge `Date` est simulée : DTSTAMP est ainsi reproductible.
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date('2026-10-01T12:00:00Z'));
+
+      // `URL.createObjectURL` / `revokeObjectURL` sont absents de jsdom.
+      createObjectURL = vi.fn<(blob: Blob) => string>(() => OBJECT_URL);
+      revokeObjectURL = vi.fn<(url: string) => void>();
+      vi.stubGlobal(
+        'URL',
+        Object.assign(class extends URL {}, { createObjectURL, revokeObjectURL }),
+      );
+
+      clickedLinks = [];
+      vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+        this: HTMLAnchorElement,
+      ) {
+        clickedLinks.push(this);
+      });
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+      vi.unstubAllGlobals();
+      vi.restoreAllMocks();
+    });
+
+    it('affiche le bouton « Ajouter à mon agenda »', () => {
+      expect(button().type).toBe('button');
+      expect(button().classList).toContain('button');
+      expect(button().textContent?.trim()).toBe('Ajouter à mon agenda');
+    });
+
+    it('télécharge le fichier .ics du spectacle', async () => {
+      button().click();
+
+      expect(createObjectURL).toHaveBeenCalledOnce();
+      const [blob] = createObjectURL.mock.calls[0];
+      expect(blob).toBeInstanceOf(Blob);
+      expect(blob.type).toBe('text/calendar;charset=utf-8');
+      expect(await blob.text()).toBe(toICalendar(SHOW));
+
+      expect(clickedLinks).toHaveLength(1);
+      const [link] = clickedLinks;
+      expect(link.getAttribute('href')).toBe(OBJECT_URL);
+      expect(link.getAttribute('download')).toBe(`kaos-${SHOW.id}.ics`);
+      expect(link.isConnected).toBe(false);
+
+      expect(revokeObjectURL).toHaveBeenCalledExactlyOnceWith(OBJECT_URL);
     });
   });
 

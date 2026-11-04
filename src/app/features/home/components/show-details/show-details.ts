@@ -1,8 +1,9 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, DOCUMENT } from '@angular/common';
 import { Component, computed, ElementRef, inject, input, output, viewChild } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 
 import { Show } from '../../../../core/shows/show';
+import { toICalendar } from '../../../../core/shows/show-calendar';
 import { osmEmbedUrl, osmLinkUrl } from './osm-urls';
 
 /**
@@ -22,6 +23,7 @@ export class ShowDetails {
   readonly closed = output<void>();
 
   private readonly sanitizer = inject(DomSanitizer);
+  private readonly document = inject(DOCUMENT);
 
   /**
    * URL de la carte intégrée. Le contournement du sanitizer est sûr : l'URL est construite
@@ -47,6 +49,23 @@ export class ShowDetails {
   protected onDialogClick(event: MouseEvent): void {
     if (event.target === event.currentTarget) {
       this.close();
+    }
+  }
+
+  /** Télécharge le spectacle au format iCalendar (`kaos-<id>.ics`) via un lien temporaire. */
+  protected addToCalendar(): void {
+    const show = this.show();
+    const blob = new Blob([toICalendar(show)], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = this.document.createElement('a');
+    link.href = url;
+    link.download = `kaos-${show.id}.ics`;
+    this.document.body.append(link);
+    try {
+      link.click();
+    } finally {
+      link.remove();
+      URL.revokeObjectURL(url);
     }
   }
 }
