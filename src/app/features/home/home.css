@@ -152,37 +152,6 @@ h3 {
    4. Boutons & Liens d'action
    ========================================================================== */
 
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 3rem;
-  padding: 0.8rem 1.25rem;
-  border: 2px solid #f48e17;
-  border-radius: 999px;
-  font-weight: 800;
-  text-decoration: none;
-  transition: transform 160ms ease,
-  box-shadow 160ms ease,
-  background-color 160ms ease;
-}
-
-.button:hover,
-.button:focus-visible {
-  transform: translateY(-2px);
-  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.28);
-}
-
-.button--primary {
-  color: #211712;
-  background: #f48e17;
-}
-
-.button--secondary {
-  color: #ffd3a1;
-  background: rgba(255, 255, 255, 0.06);
-}
-
 .button--facebook {
   gap: 0.6rem;
   color: #fff7ed;

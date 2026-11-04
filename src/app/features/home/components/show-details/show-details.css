@@ -156,50 +156,7 @@
 }
 
 /* ==========================================================================
-   5. Boutons d'action — repris de home.css, encapsulé dans Home
-   ========================================================================== */
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 3rem;
-  padding: 0.8rem 1.25rem;
-  border: 2px solid #f48e17;
-  border-radius: 999px;
-  font: inherit;
-  font-weight: 800;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    transform 160ms ease,
-    box-shadow 160ms ease,
-    background-color 160ms ease;
-}
-
-.button:hover,
-.button:focus-visible {
-  transform: translateY(-2px);
-  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.28);
-}
-
-.button:focus-visible {
-  outline: 3px solid #ffd3a1;
-  outline-offset: 2px;
-}
-
-.button--primary {
-  color: #211712;
-  background: #f48e17;
-}
-
-.button--secondary {
-  color: #ffd3a1;
-  background: rgba(255, 255, 255, 0.06);
-}
-
-/* ==========================================================================
-   6. Responsive — plein écran sous 560 px
+   5. Responsive — plein écran sous 560 px
    ========================================================================== */
 
 @media (max-width: 560px) {
@@ -224,14 +181,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .show-details__close,
-  .button {
+  .show-details__close {
     transition: none;
   }
 
-  .show-details__close:hover,
-  .button:hover,
-  .button:focus-visible {
+  .show-details__close:hover {
     transform: none;
   }
 }

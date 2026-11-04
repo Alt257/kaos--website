@@ -79,4 +79,4 @@ Constats sur le code existant, pris en compte dans le plan :
 ## Points ouverts
 
 - [ ] Libellé du lieu : utiliser tel quel `venue.name` (« Café la Brassée ») ou ajouter un préfixe dans le modèle (« Au café « La Brassée » ») ? En attendant, le commit 2 affiche `venue.name` tel quel.
-- [ ] Styles de boutons : dupliquer `.button*` dans `show-details.css` (choix du commit 3) ou les remonter dans `src/styles.css` dans un ticket à part pour les partager entre `Home`, `QrFab` et `ShowDetails` ?
+- [x] Styles de boutons → partagés dans `src/styles.css` (`.button`, `.button--primary`, `.button--secondary`) ; `.button--facebook` reste dans `home.css`.
