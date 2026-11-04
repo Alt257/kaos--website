@@ -102,6 +102,16 @@
   appearance: none;
 }
 
+/* l'anneau de focus est porté par la carte entière, pas par le bouton invisible */
+.show-card:has(.show-card__button:focus-visible) {
+  outline: 3px solid #f48e17;
+  outline-offset: 3px;
+}
+
+.show-card__button:focus-visible {
+  outline: none;
+}
+
 /* le lien du lieu repasse au-dessus de l'overlay */
 .show-card__venue {
   position: relative;
