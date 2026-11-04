@@ -21,7 +21,7 @@
 
 - [x] 1: [ShowDomainModel](1-ShowDomainModel.md) — enrichir le modèle `Show` / `ShowVenue` et le mock
 - [x] 2: [ShowCalendar](2-ShowCalendar.md) — fonction pure de génération `.ics` · *dépend de 1*
-- [ ] 3: [ShowCardSelection](3-ShowCardSelection.md) — rendre la carte cliquable et émettre la sélection · *indépendante, parallélisable avec 1 et 2*
+- [x] 3: [ShowCardSelection](3-ShowCardSelection.md) — rendre la carte cliquable et émettre la sélection · *indépendante, parallélisable avec 1 et 2*
 - [ ] 4: [ShowDetailsDialog](4-ShowDetailsDialog.md) — composant `ShowDetails` : `<dialog>`, contenu, fermeture · *dépend de 1*
 - [ ] 5: [ShowDetailsMap](5-ShowDetailsMap.md) — carte du lieu dans la modale · *dépend de 4*
 - [ ] 6: [ShowDetailsAddToCalendar](6-ShowDetailsAddToCalendar.md) — bouton « Ajouter à mon agenda » · *dépend de 2 et 4*
