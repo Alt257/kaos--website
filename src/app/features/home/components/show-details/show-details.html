@@ -13,5 +13,51 @@
     <h2 id="show-details__title-{{ show().id }}" class="show-details__title">
       {{ show().title }}
     </h2>
+
+    @let venue = show().venue;
+
+    <p class="show-details__when">
+      <time [attr.datetime]="show().startAt.toISOString()">
+        <span class="show-details__date">{{ show().startAt | date: 'EEEE d MMMM y' }}</span>
+        ·
+        <span class="show-details__start">{{ show().startAt | date: 'HH:mm' }}</span>
+      </time>
+      –
+      <time class="show-details__end" [attr.datetime]="show().endAt.toISOString()">
+        {{ show().endAt | date: 'HH:mm' }}
+      </time>
+    </p>
+
+    <p class="show-details__venue">
+      <span class="show-details__venue-name">{{ venue.name }}</span>
+      <a
+        class="show-details__venue-link"
+        [href]="venue.url"
+        target="_blank"
+        rel="noopener noreferrer"
+        [attr.aria-label]="'Visitez le site de ' + venue.name + ' (nouvelle fenêtre)'"
+        >Visitez le site</a
+      >
+    </p>
+
+    <p class="show-details__description">{{ show().description }}</p>
+
+    <address class="show-details__address">
+      {{ venue.address.street }}<br />
+      {{ venue.address.city }}
+      @if (venue.address.region) {
+        {{ venue.address.region }}
+      }
+      {{ venue.address.postalCode }}
+      @if (venue.address.country) {
+        <br />{{ venue.address.country }}
+      }
+    </address>
+
+    <!-- emplacement n° 6 : carte du lieu (sous-tâche ShowDetailsMap) -->
+    <div class="show-details__map"></div>
+
+    <!-- emplacement n° 7 : « Ajouter à mon agenda » (sous-tâche ShowDetailsAddToCalendar) -->
+    <div class="show-details__actions"></div>
   </div>
 </dialog>

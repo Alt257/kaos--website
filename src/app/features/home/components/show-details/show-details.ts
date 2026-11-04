@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { Component, ElementRef, input, output, viewChild } from '@angular/core';
 
 import { Show } from '../../../../core/shows/show';
@@ -12,6 +13,7 @@ import { Show } from '../../../../core/shows/show';
   selector: 'app-show-details',
   templateUrl: './show-details.html',
   styleUrl: './show-details.css',
+  imports: [DatePipe],
 })
 export class ShowDetails {
   readonly show = input.required<Show>();
