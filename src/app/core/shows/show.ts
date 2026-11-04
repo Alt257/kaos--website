@@ -10,6 +10,14 @@ export interface ShowVenueAddress {
   readonly country?: string;
 }
 
+/** Position géographique en degrés décimaux (WGS 84) */
+export interface GeoLocation {
+  /** Latitude, dans [-90, 90] */
+  readonly latitude: number;
+  /** Longitude, dans [-180, 180] */
+  readonly longitude: number;
+}
+
 /** Informations sur le lieu de spectacle */
 export interface ShowVenue {
   /** Nom du lieu — ex. 'La Brassée' */
@@ -18,6 +26,8 @@ export interface ShowVenue {
   readonly url: string;
   /** Adresse postale du lieu */
   readonly address: ShowVenueAddress;
+  /** Position du lieu, pour le placer sur une carte */
+  readonly location: GeoLocation;
 }
 
 /** Informations d'un spectacle d'impro */

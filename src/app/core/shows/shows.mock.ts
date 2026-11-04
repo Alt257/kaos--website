@@ -1,10 +1,11 @@
 import { Show, ShowVenue } from './show';
 
-/** Café la Brassée — adresse provisoire, à confirmer. */
+/** Café la Brassée — adresse et coordonnées provisoires, à confirmer. */
 const CAFE_LA_BRASSEE: ShowVenue = {
   name: 'Café la Brassée',
   url: 'https://www.labrassee.cafe/',
   address: { street: '12 rue Saint-Jean', postalCode: '69005', city: 'Lyon' },
+  location: { latitude: 45.7622, longitude: 4.8272 },
 };
 
 export const UPCOMING_SHOWS_MOCK: readonly Show[] = [

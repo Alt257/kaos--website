@@ -14,6 +14,7 @@ const SHOW: Show = {
     name: 'Café la Brassée',
     url: 'https://www.labrassee.cafe/',
     address: { street: '12 rue Saint-Jean', postalCode: '69005', city: 'Lyon' },
+    location: { latitude: 45.7622, longitude: 4.8272 },
   },
 };
 

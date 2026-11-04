@@ -12,4 +12,11 @@ describe('UPCOMING_SHOWS_MOCK', () => {
     expect(address.postalCode.trim()).not.toBe('');
     expect(address.city.trim()).not.toBe('');
   });
+
+  it.each(shows)('%s a un lieu avec des coordonnées valides', (_id, { venue: { location } }) => {
+    expect(location.latitude).toBeGreaterThanOrEqual(-90);
+    expect(location.latitude).toBeLessThanOrEqual(90);
+    expect(location.longitude).toBeGreaterThanOrEqual(-180);
+    expect(location.longitude).toBeLessThanOrEqual(180);
+  });
 });
