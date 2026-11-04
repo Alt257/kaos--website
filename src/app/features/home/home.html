@@ -38,7 +38,7 @@
         @if (nextShow(); as show) {
           <div class="hero__next-show">
             <p class="section-label">Prochain rendez-vous</p>
-            <app-show-card [show]="show" variant="compact" />
+            <app-show-card [show]="show" variant="compact" (selected)="onShowSelected($event)" />
           </div>
         }
       </div>
@@ -52,7 +52,7 @@
     </div>
 
     @for (show of upcomingShows(); track show.id) {
-      <app-show-card [show]="show" />
+      <app-show-card [show]="show" (selected)="onShowSelected($event)" />
     }
   </section>
 
@@ -86,6 +86,10 @@
       </article>
     </div>
   </section>
+
+  @if (selectedShow(); as show) {
+    <app-show-details [show]="show" (closed)="onDetailsClosed()" />
+  }
 
   <section class="construction" aria-label="Statut du site">
     <p>🚧 Site en construction — de nouvelles pages arrivent bientôt.</p>
