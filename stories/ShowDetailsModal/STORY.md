@@ -20,7 +20,7 @@
 ## Sous-tâches (dans l'ordre de réalisation)
 
 - [x] 1: [ShowDomainModel](ShowDomainModel/STORY.md) — enrichir le modèle `Show` / `ShowVenue` et le mock
-- [ ] 2: [ShowCalendar](ShowCalendar/STORY.md) — fonction pure de génération `.ics` · *dépend de 1*
+- [x] 2: [ShowCalendar](ShowCalendar/STORY.md) — fonction pure de génération `.ics` · *dépend de 1*
 - [ ] 3: [ShowCardSelection](ShowCardSelection/STORY.md) — rendre la carte cliquable et émettre la sélection · *indépendante, parallélisable avec 1 et 2*
 - [ ] 4: [ShowDetailsDialog](ShowDetailsDialog/STORY.md) — composant `ShowDetails` : `<dialog>`, contenu, fermeture · *dépend de 1*
 - [ ] 5: [ShowDetailsMap](ShowDetailsMap/STORY.md) — carte du lieu dans la modale · *dépend de 4*
