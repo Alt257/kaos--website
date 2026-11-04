@@ -25,7 +25,7 @@
 - [x] 4: [ShowDetailsDialog](4-ShowDetailsDialog.md) — composant `ShowDetails` : `<dialog>`, contenu, fermeture · *dépend de 1*
 - [x] 5: [ShowDetailsMap](5-ShowDetailsMap.md) — carte du lieu dans la modale · *dépend de 4*
 - [x] 6: [ShowDetailsAddToCalendar](6-ShowDetailsAddToCalendar.md) — bouton « Ajouter à mon agenda » · *dépend de 2 et 4*
-- [ ] 7: [HomeShowDetailsIntegration](7-HomeShowDetailsIntegration.md) — brancher la modale dans `Home` · *dépend de 3 et 4 (5 et 6 pour la recette complète)*
+- [x] 7: [HomeShowDetailsIntegration](7-HomeShowDetailsIntegration.md) — brancher la modale dans `Home` · *dépend de 3 et 4 (5 et 6 pour la recette complète)*
 
 ## Critères d'acceptation (recette de bout en bout)
 
