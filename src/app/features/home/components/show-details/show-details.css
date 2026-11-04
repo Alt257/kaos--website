@@ -2,8 +2,236 @@
   display: contents;
 }
 
-/* sans padding ni bordure, tout clic sur le <dialog> lui-même tombe sur le fond */
+/* ==========================================================================
+   1. <dialog> & fond
+   ========================================================================== */
+
+/* sans padding ni bordure, le <dialog> épouse le panneau : tout clic qui le cible
+   lui-même tombe donc sur le fond (::backdrop) */
 .show-details {
+  width: min(40rem, calc(100% - 2rem));
+  max-width: 100%;
+  max-height: calc(100% - 2rem);
   padding: 0;
   border: 0;
+  border-radius: 2rem;
+  color: #fff7ed;
+  background: transparent;
+  overflow: visible;
+}
+
+.show-details::backdrop {
+  background-color: rgba(10, 6, 5, 0.75);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* ==========================================================================
+   2. Panneau vitré
+   ========================================================================== */
+
+.show-details__panel {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  box-sizing: border-box;
+  max-height: calc(100vh - 2rem);
+  padding: clamp(1.25rem, 4vw, 2rem);
+  overflow-y: auto;
+  background: rgba(31, 23, 20, 0.72);
+  border: 1px solid rgba(255, 211, 161, 0.18);
+  border-radius: inherit;
+  box-shadow:
+    0 1.5rem 3.5rem rgba(0, 0, 0, 0.6),
+    0 0 2rem rgba(244, 163, 64, 0.15);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.show-details__panel > * {
+  margin: 0;
+}
+
+/* ==========================================================================
+   3. Contenu
+   ========================================================================== */
+
+.show-details__title {
+  padding-right: 3rem;
+  color: #ffd3a1;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.show-details__when {
+  color: #f48e17;
+  font-weight: 800;
+}
+
+.show-details__date::first-letter {
+  text-transform: uppercase;
+}
+
+.show-details__venue {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: baseline;
+  color: #ffd3a1;
+  font-weight: 800;
+}
+
+.show-details__venue-link {
+  color: #f48e17;
+}
+
+.show-details__venue-link:hover,
+.show-details__venue-link:focus-visible {
+  color: #ffd3a1;
+}
+
+.show-details__venue-link:focus-visible {
+  outline: 2px solid #ffd3a1;
+  outline-offset: 2px;
+}
+
+.show-details__description {
+  color: #f8e5d0;
+  line-height: 1.7;
+}
+
+.show-details__address {
+  color: #f8e5d0;
+  font-style: normal;
+  line-height: 1.5;
+}
+
+.show-details__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.show-details__map:empty,
+.show-details__actions:empty {
+  display: none;
+}
+
+/* ==========================================================================
+   4. Bouton Fermer
+   ========================================================================== */
+
+.show-details__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  color: #ffd3a1;
+  font: inherit;
+  font-size: 1.1rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 211, 161, 0.2);
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.show-details__close:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+  transform: scale(1.08);
+}
+
+.show-details__close:focus-visible {
+  outline: 3px solid #f48e17;
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   5. Boutons d'action — repris de home.css, encapsulé dans Home
+   ========================================================================== */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.8rem 1.25rem;
+  border: 2px solid #f48e17;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.28);
+}
+
+.button:focus-visible {
+  outline: 3px solid #ffd3a1;
+  outline-offset: 2px;
+}
+
+.button--primary {
+  color: #211712;
+  background: #f48e17;
+}
+
+.button--secondary {
+  color: #ffd3a1;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ==========================================================================
+   6. Responsive — plein écran sous 560 px
+   ========================================================================== */
+
+@media (max-width: 560px) {
+  .show-details {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 0;
+  }
+
+  .show-details__panel {
+    height: 100%;
+    max-height: 100%;
+    border: 0;
+  }
+
+  .show-details__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .show-details__close,
+  .button {
+    transition: none;
+  }
+
+  .show-details__close:hover,
+  .button:hover,
+  .button:focus-visible {
+    transform: none;
+  }
 }
