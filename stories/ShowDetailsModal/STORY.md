@@ -19,13 +19,13 @@
 
 ## Sous-tâches (dans l'ordre de réalisation)
 
-- [x] 1: [ShowDomainModel](ShowDomainModel/STORY.md) — enrichir le modèle `Show` / `ShowVenue` et le mock
-- [x] 2: [ShowCalendar](ShowCalendar/STORY.md) — fonction pure de génération `.ics` · *dépend de 1*
-- [ ] 3: [ShowCardSelection](ShowCardSelection/STORY.md) — rendre la carte cliquable et émettre la sélection · *indépendante, parallélisable avec 1 et 2*
-- [ ] 4: [ShowDetailsDialog](ShowDetailsDialog/STORY.md) — composant `ShowDetails` : `<dialog>`, contenu, fermeture · *dépend de 1*
-- [ ] 5: [ShowDetailsMap](ShowDetailsMap/STORY.md) — carte du lieu dans la modale · *dépend de 4*
-- [ ] 6: [ShowDetailsAddToCalendar](ShowDetailsAddToCalendar/STORY.md) — bouton « Ajouter à mon agenda » · *dépend de 2 et 4*
-- [ ] 7: [HomeShowDetailsIntegration](HomeShowDetailsIntegration/STORY.md) — brancher la modale dans `Home` · *dépend de 3 et 4 (5 et 6 pour la recette complète)*
+- [x] 1: [ShowDomainModel](1-ShowDomainModel.md) — enrichir le modèle `Show` / `ShowVenue` et le mock
+- [x] 2: [ShowCalendar](2-ShowCalendar.md) — fonction pure de génération `.ics` · *dépend de 1*
+- [ ] 3: [ShowCardSelection](3-ShowCardSelection.md) — rendre la carte cliquable et émettre la sélection · *indépendante, parallélisable avec 1 et 2*
+- [ ] 4: [ShowDetailsDialog](4-ShowDetailsDialog.md) — composant `ShowDetails` : `<dialog>`, contenu, fermeture · *dépend de 1*
+- [ ] 5: [ShowDetailsMap](5-ShowDetailsMap.md) — carte du lieu dans la modale · *dépend de 4*
+- [ ] 6: [ShowDetailsAddToCalendar](6-ShowDetailsAddToCalendar.md) — bouton « Ajouter à mon agenda » · *dépend de 2 et 4*
+- [ ] 7: [HomeShowDetailsIntegration](7-HomeShowDetailsIntegration.md) — brancher la modale dans `Home` · *dépend de 3 et 4 (5 et 6 pour la recette complète)*
 
 ## Critères d'acceptation (recette de bout en bout)
 

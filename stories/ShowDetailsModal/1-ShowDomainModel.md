@@ -3,7 +3,7 @@
 | Champ     | Valeur                                       |
 |-----------|----------------------------------------------|
 | Type      | Sous-tâche                                   |
-| Parent    | [ShowDetailsModal](../STORY.md)              |
+| Parent    | [ShowDetailsModal](STORY.md)              |
 | Dépend de | —                                            |
 | Fichiers  | `src/app/core/shows/show.ts`, `src/app/core/shows/shows.mock.ts`, specs qui construisent des `Show` |
 

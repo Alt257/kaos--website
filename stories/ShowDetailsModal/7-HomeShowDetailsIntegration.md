@@ -3,8 +3,8 @@
 | Champ     | Valeur                                                                                         |
 |-----------|------------------------------------------------------------------------------------------------|
 | Type      | Sous-tâche                                                                                     |
-| Parent    | [ShowDetailsModal](../STORY.md)                                                                |
-| Dépend de | [ShowCardSelection](../ShowCardSelection/STORY.md), [ShowDetailsDialog](../ShowDetailsDialog/STORY.md) |
+| Parent    | [ShowDetailsModal](STORY.md)                                                                |
+| Dépend de | [ShowCardSelection](3-ShowCardSelection.md), [ShowDetailsDialog](4-ShowDetailsDialog.md) |
 | Fichiers  | `src/app/features/home/home.{ts,html,css,spec.ts}`                                             |
 
 ## Objectif
@@ -26,7 +26,7 @@ Relier la sélection émise par `ShowCard` à la modale `ShowDetails` dans `Home
 
 ## Critères d'acceptation
 
-- Tous les scénarios Gherkin du [ticket parent](../STORY.md) passent en recette manuelle (`npm start`).
+- Tous les scénarios Gherkin du [ticket parent](STORY.md) passent en recette manuelle (`npm start`).
 - `npm test` et `npm run build` passent.
 
 ## Plan de commits

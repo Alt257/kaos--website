@@ -3,13 +3,13 @@
 | Champ     | Valeur                                                                   |
 |-----------|--------------------------------------------------------------------------|
 | Type      | Sous-tâche                                                               |
-| Parent    | [ShowDetailsModal](../STORY.md)                                          |
-| Dépend de | [ShowDomainModel](../ShowDomainModel/STORY.md) (`endAt`, `venue.address`) |
+| Parent    | [ShowDetailsModal](STORY.md)                                          |
+| Dépend de | [ShowDomainModel](1-ShowDomainModel.md) (`endAt`, `venue.address`) |
 | Fichiers  | `src/app/core/shows/show-calendar.ts`, `src/app/core/shows/show-calendar.spec.ts` |
 
 ## Objectif
 
-Fournir une **fonction pure** qui transforme un `Show` en contenu iCalendar, générée côté client (ce dépôt ne contient que le front, pas de backend). Le téléchargement et le bouton sont traités dans [ShowDetailsAddToCalendar](../ShowDetailsAddToCalendar/STORY.md).
+Fournir une **fonction pure** qui transforme un `Show` en contenu iCalendar, générée côté client (ce dépôt ne contient que le front, pas de backend). Le téléchargement et le bouton sont traités dans [ShowDetailsAddToCalendar](6-ShowDetailsAddToCalendar.md).
 
 ## À faire
 
@@ -37,7 +37,7 @@ Fournir une **fonction pure** qui transforme un `Show` en contenu iCalendar, gé
 
 ## Plan de commits
 
-Hypothèses sur [ShowDomainModel](../ShowDomainModel/STORY.md), supposée livrée avant le premier commit :
+Hypothèses sur [ShowDomainModel](1-ShowDomainModel.md), supposée livrée avant le premier commit :
 
 - `src/app/core/shows/show.ts` exporte `Show` avec `endAt: Date` (requis, postérieur à `startAt`) et `ShowVenue` avec `address: ShowVenueAddress` (`street`, `postalCode`, `city`, `region?`, `country?`), toutes propriétés `readonly`.
 - `UPCOMING_SHOWS_MOCK` est à jour, mais la spec construit sa propre fixture `Show` locale (valeurs maîtrisées, dont des `,` `;` `\` et `\n` dans les textes) pour ne pas dépendre des valeurs du mock.
