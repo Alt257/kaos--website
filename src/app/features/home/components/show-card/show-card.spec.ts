@@ -56,4 +56,47 @@ describe('ShowCard', () => {
     expect(card().classList.contains('show-card--compact')).toBe(true);
     expect(query('.show-card__description')).toBeNull();
   });
+
+  describe('sélection', () => {
+    const button = (): HTMLButtonElement => query('.show-card__button');
+    const emitted = () => {
+      const shows: Show[] = [];
+      fixture.componentInstance.selected.subscribe((show) => shows.push(show));
+      return shows;
+    };
+
+    for (const variant of ['default', 'compact'] as const) {
+      describe(`variante ${variant}`, () => {
+        beforeEach(async () => {
+          fixture.componentRef.setInput('variant', variant);
+          await fixture.whenStable();
+        });
+
+        it('rend un bouton libellé couvrant la carte', () => {
+          expect(button()).not.toBeNull();
+          expect(button().type).toBe('button');
+          expect(button().getAttribute('aria-label')).toBe('Voir le détail de Cabaret KAOS-tik !');
+        });
+
+        it('émet le spectacle au clic sur la carte', () => {
+          const shows = emitted();
+
+          button().click();
+
+          expect(shows).toEqual([SHOW]);
+        });
+      });
+    }
+
+    it("n'émet rien au clic sur le lien du lieu", () => {
+      const shows = emitted();
+      const venueLink: HTMLAnchorElement = query('.show-card__venue-link');
+
+      venueLink.click();
+
+      expect(shows).toEqual([]);
+      expect(venueLink.target).toBe('_blank');
+      expect(venueLink.getAttribute('href')).toBe(SHOW.venue.url);
+    });
+  });
 });

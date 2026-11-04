@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { Show } from '../../../../core/shows/show';
 import { DatePipe } from '@angular/common';
 
@@ -13,4 +13,5 @@ export type ShowCardVariant = 'default' | 'compact';
 export class ShowCard {
   readonly show = input.required<Show>();
   readonly variant = input<ShowCardVariant>('default');
+  readonly selected = output<Show>();
 }

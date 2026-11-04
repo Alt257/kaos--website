@@ -86,17 +86,20 @@
   color: #f28d17;
 }
 
-.show-card__link {
-  color: inherit;
-  text-decoration: none;
-}
-
-/* toute la carte cliquable, sans imbriquer les <a> */
-.show-card__link::after {
-  content: '';
+/* toute la carte cliquable, sans imbriquer d'éléments interactifs ;
+   le bouton est lui-même la surimpression, hors du flux de la grille */
+.show-card__button {
   position: absolute;
   z-index: 1;
   inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  color: inherit;
+  font: inherit;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
 }
 
 /* le lien du lieu repasse au-dessus de l'overlay */
