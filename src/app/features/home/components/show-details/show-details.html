@@ -1,0 +1,17 @@
+<dialog
+  #dialog
+  class="show-details"
+  [attr.aria-labelledby]="'show-details__title-' + show().id"
+  (click)="onDialogClick($event)"
+  (close)="closed.emit()"
+>
+  <div class="show-details__panel">
+    <button type="button" class="show-details__close" aria-label="Fermer" (click)="close()">
+      <span aria-hidden="true">✕</span>
+    </button>
+
+    <h2 id="show-details__title-{{ show().id }}" class="show-details__title">
+      {{ show().title }}
+    </h2>
+  </div>
+</dialog>

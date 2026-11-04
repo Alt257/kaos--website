@@ -1,0 +1,9 @@
+:host {
+  display: contents;
+}
+
+/* sans padding ni bordure, tout clic sur le <dialog> lui-même tombe sur le fond */
+.show-details {
+  padding: 0;
+  border: 0;
+}
