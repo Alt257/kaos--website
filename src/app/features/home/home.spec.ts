@@ -110,4 +110,25 @@ describe('Home', () => {
       expect(details()).toBeNull();
     });
   });
+
+  describe('retour du focus', () => {
+    it('rend le focus au bouton de la carte compacte à la fermeture', async () => {
+      const button = await select('.hero__next-show app-show-card');
+      query<HTMLButtonElement>('.show-details__close').focus();
+
+      await closeDetails();
+
+      expect(document.activeElement).toBe(button);
+    });
+
+    it('rend le focus au bouton de la carte de la liste à la fermeture', async () => {
+      const [, secondShow] = UPCOMING_SHOWS_MOCK;
+      const button = await select(`#every-next-shows #show-card__${secondShow.id}`);
+      query<HTMLButtonElement>('.show-details__close').focus();
+
+      await closeDetails();
+
+      expect(document.activeElement).toBe(button);
+    });
+  });
 });
