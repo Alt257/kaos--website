@@ -131,4 +131,43 @@ describe('Home', () => {
       expect(document.activeElement).toBe(button);
     });
   });
+
+  describe('blocage du défilement', () => {
+    const cardSelector = '.hero__next-show app-show-card';
+
+    beforeEach(() => {
+      document.body.style.overflow = 'auto';
+    });
+
+    afterEach(() => {
+      document.body.style.overflow = '';
+    });
+
+    it('bloque le défilement de la page tant que la modale est ouverte', async () => {
+      await select(cardSelector);
+
+      expect(document.body.style.overflow).toBe('hidden');
+    });
+
+    it('restaure le défilement d’origine à la fermeture', async () => {
+      await select(cardSelector);
+      await closeDetails();
+
+      expect(document.body.style.overflow).toBe('auto');
+    });
+
+    it('restaure le défilement d’origine si la page est détruite modale ouverte', async () => {
+      await select(cardSelector);
+
+      fixture.destroy();
+
+      expect(document.body.style.overflow).toBe('auto');
+    });
+
+    it('ne touche pas au défilement à la destruction sans modale ouverte', () => {
+      fixture.destroy();
+
+      expect(document.body.style.overflow).toBe('auto');
+    });
+  });
 });
