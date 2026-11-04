@@ -55,7 +55,22 @@
     </address>
 
     <!-- emplacement n° 6 : carte du lieu (sous-tâche ShowDetailsMap) -->
-    <div class="show-details__map"></div>
+    <div class="show-details__map">
+      <iframe
+        class="show-details__map-frame"
+        [src]="mapUrl()"
+        [title]="'Carte : ' + venue.name"
+        loading="lazy"
+      ></iframe>
+      <a
+        class="show-details__map-link"
+        [href]="mapLinkUrl()"
+        target="_blank"
+        rel="noopener noreferrer"
+        [attr.aria-label]="'Ouvrir ' + venue.name + ' dans OpenStreetMap (nouvelle fenêtre)'"
+        >Ouvrir dans OpenStreetMap</a
+      >
+    </div>
 
     <!-- emplacement n° 7 : « Ajouter à mon agenda » (sous-tâche ShowDetailsAddToCalendar) -->
     <div class="show-details__actions"></div>

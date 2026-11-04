@@ -1,7 +1,9 @@
 import { DatePipe } from '@angular/common';
-import { Component, ElementRef, input, output, viewChild } from '@angular/core';
+import { Component, computed, ElementRef, inject, input, output, viewChild } from '@angular/core';
+import { DomSanitizer } from '@angular/platform-browser';
 
 import { Show } from '../../../../core/shows/show';
+import { osmEmbedUrl, osmLinkUrl } from './osm-urls';
 
 /**
  * Modale de détail d'un spectacle, sur un `<dialog>` natif ouvert par `open()`.
@@ -18,6 +20,17 @@ import { Show } from '../../../../core/shows/show';
 export class ShowDetails {
   readonly show = input.required<Show>();
   readonly closed = output<void>();
+
+  private readonly sanitizer = inject(DomSanitizer);
+
+  /**
+   * URL de la carte intégrée. Le contournement du sanitizer est sûr : l'URL est construite
+   * uniquement à partir des coordonnées numériques du lieu, sur une origine fixe.
+   */
+  protected readonly mapUrl = computed(() =>
+    this.sanitizer.bypassSecurityTrustResourceUrl(osmEmbedUrl(this.show().venue.location)),
+  );
+  protected readonly mapLinkUrl = computed(() => osmLinkUrl(this.show().venue.location));
 
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 

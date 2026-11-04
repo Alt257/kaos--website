@@ -175,9 +175,46 @@ describe('ShowDetails', () => {
       expect(link.getAttribute('aria-label')).toContain('(nouvelle fenêtre)');
     });
 
-    it('réserve les emplacements de la carte et des actions', () => {
-      expect(query('.show-details__map')).toBeTruthy();
+    it("réserve l'emplacement des actions", () => {
       expect(query('.show-details__actions')).toBeTruthy();
+    });
+  });
+
+  describe('carte', () => {
+    const frame = () => query<HTMLIFrameElement>('iframe.show-details__map-frame');
+
+    it('centre la carte intégrée sur les coordonnées du lieu', () => {
+      const src = new URL(frame().src);
+
+      expect(src.origin + src.pathname).toBe('https://www.openstreetmap.org/export/embed.html');
+      expect(src.searchParams.get('marker')).toBe('45.5492,-73.5912');
+    });
+
+    it('décrit la carte par un title et la charge en différé', () => {
+      expect(frame().title).toBe('Carte : Café la Brassée');
+      expect(frame().getAttribute('loading')).toBe('lazy');
+    });
+
+    it('suit le lieu quand le spectacle change', async () => {
+      fixture.componentRef.setInput('show', {
+        ...SHOW,
+        venue: { ...SHOW.venue, location: { latitude: -33.8568, longitude: 151.2153 } },
+      });
+      await fixture.whenStable();
+
+      expect(new URL(frame().src).searchParams.get('marker')).toBe('-33.8568,151.2153');
+    });
+
+    it('lie le lieu à OpenStreetMap, dans une nouvelle fenêtre', () => {
+      const link = query<HTMLAnchorElement>('.show-details__map-link');
+      const href = new URL(link.href);
+
+      expect(link.textContent?.trim()).toBe('Ouvrir dans OpenStreetMap');
+      expect(href.searchParams.get('mlat')).toBe('45.5492');
+      expect(href.searchParams.get('mlon')).toBe('-73.5912');
+      expect(link.target).toBe('_blank');
+      expect(link.rel).toBe('noopener noreferrer');
+      expect(link.getAttribute('aria-label')).toContain('(nouvelle fenêtre)');
     });
   });
 });

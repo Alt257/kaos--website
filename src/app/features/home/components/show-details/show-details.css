@@ -106,6 +106,36 @@
   line-height: 1.5;
 }
 
+.show-details__map {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+}
+
+.show-details__map-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(244, 142, 23, 0.6);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.show-details__map-link {
+  color: #f48e17;
+  font-weight: 800;
+}
+
+.show-details__map-link:hover,
+.show-details__map-link:focus-visible {
+  color: #ffd3a1;
+}
+
+.show-details__map-link:focus-visible {
+  outline: 2px solid #ffd3a1;
+  outline-offset: 2px;
+}
+
 .show-details__actions {
   display: flex;
   flex-wrap: wrap;
@@ -172,6 +202,11 @@
     height: 100%;
     max-height: 100%;
     border: 0;
+  }
+
+  .show-details__map-frame {
+    aspect-ratio: 4 / 3;
+    border-radius: 0.75rem;
   }
 
   .show-details__actions {
