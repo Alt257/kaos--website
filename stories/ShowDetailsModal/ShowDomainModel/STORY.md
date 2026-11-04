@@ -52,10 +52,10 @@ Chaque champ requis ajouté casse la compilation de `UPCOMING_SHOWS_MOCK` (`src/
 Hypothèses :
 
 - Aucune dépendance amont ; les sous-tâches aval (`ShowCalendar`, `ShowDetailsDialog`, `ShowDetailsMap`) consomment `endAt`, `ShowVenueAddress` et `GeoLocation` tels que nommés ici, exportés depuis `src/app/core/shows/show.ts`.
-- `country` est le seul champ optionnel : un lieu en France peut s'en passer, ce n'est pas un contournement du typage.
+- `region` et `country` sont les seuls champs optionnels (ajoutés ensuite par `#FIX core/shows` avec l'adresse réelle) : toutes les adresses n'ont pas de province, ce n'est pas un contournement du typage.
 - L'heure de fin (21:15), l'adresse et les coordonnées du mock sont provisoires tant que les points ouverts ci-dessous ne sont pas tranchés ; les corriger ensuite relèvera d'un `#FIX core/shows`.
 
 ## Points ouverts
 
-- [ ] Heure de fin réelle des cabarets à la Brassée (2 × 45 min + entracte ?).
-- [ ] Adresse exacte et coordonnées GPS du Café la Brassée.
+- [x] Heure de fin réelle des cabarets à la Brassée → 19:30 – 21:10, heure de Montréal (`-05:00` dans le mock).
+- [x] Adresse exacte et coordonnées GPS du Café la Brassée → 2522 rue Beaubien Est, Montréal, QC H1Y 1G2, Canada ; 45.5492 / -73.5912 (OpenStreetMap).

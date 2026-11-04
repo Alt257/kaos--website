@@ -1,12 +1,14 @@
 /** Adresse postale d'un lieu de spectacle */
 export interface ShowVenueAddress {
-  /** Numéro et voie — ex. '12 rue de la Paix' */
+  /** Numéro et voie — ex. '2522 rue Beaubien Est' */
   readonly street: string;
-  /** Code postal — ex. '75002' */
+  /** Code postal — ex. 'H1Y 1G2' */
   readonly postalCode: string;
-  /** Ville — ex. 'Paris' */
+  /** Ville — ex. 'Montréal' */
   readonly city: string;
-  /** Pays — omis pour un lieu en France */
+  /** Province ou région, abrégée — ex. 'QC' */
+  readonly region?: string;
+  /** Pays — ex. 'Canada' */
   readonly country?: string;
 }
 
