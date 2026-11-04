@@ -10,7 +10,11 @@ const SHOW: Show = {
   endAt: new Date('2026-10-06T21:15'),
   description: "Cabaret d'impro avec une surprise en 2ième partie !",
   url: 'https://www.labrassee.cafe/scene',
-  venue: { name: 'Café la Brassée', url: 'https://www.labrassee.cafe/' },
+  venue: {
+    name: 'Café la Brassée',
+    url: 'https://www.labrassee.cafe/',
+    address: { street: '12 rue Saint-Jean', postalCode: '69005', city: 'Lyon' },
+  },
 };
 
 describe('ShowCard', () => {

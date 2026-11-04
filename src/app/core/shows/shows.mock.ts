@@ -1,4 +1,11 @@
-import { Show } from './show';
+import { Show, ShowVenue } from './show';
+
+/** Café la Brassée — adresse provisoire, à confirmer. */
+const CAFE_LA_BRASSEE: ShowVenue = {
+  name: 'Café la Brassée',
+  url: 'https://www.labrassee.cafe/',
+  address: { street: '12 rue Saint-Jean', postalCode: '69005', city: 'Lyon' },
+};
 
 export const UPCOMING_SHOWS_MOCK: readonly Show[] = [
   {
@@ -8,7 +15,7 @@ export const UPCOMING_SHOWS_MOCK: readonly Show[] = [
     endAt: new Date('2026-11-03T21:15'),
     description: "Cabaret d'impro avec une surprise en 2ième partie !",
     url: 'https://www.labrassee.cafe/scene',
-    venue: { name: 'Café la Brassée', url: 'https://www.labrassee.cafe/' },
+    venue: CAFE_LA_BRASSEE,
   },
   {
     id: 'brassee-2026-12-01',
@@ -17,6 +24,6 @@ export const UPCOMING_SHOWS_MOCK: readonly Show[] = [
     endAt: new Date('2026-12-01T21:15'),
     description: "Cabaret d'impro avec une surprise en 2ième partie !",
     url: 'https://www.labrassee.cafe/scene',
-    venue: { name: 'Café la Brassée', url: 'https://www.labrassee.cafe/' },
+    venue: CAFE_LA_BRASSEE,
   },
 ];

@@ -1,9 +1,23 @@
+/** Adresse postale d'un lieu de spectacle */
+export interface ShowVenueAddress {
+  /** Numéro et voie — ex. '12 rue de la Paix' */
+  readonly street: string;
+  /** Code postal — ex. '75002' */
+  readonly postalCode: string;
+  /** Ville — ex. 'Paris' */
+  readonly city: string;
+  /** Pays — omis pour un lieu en France */
+  readonly country?: string;
+}
+
 /** Informations sur le lieu de spectacle */
 export interface ShowVenue {
   /** Nom du lieu — ex. 'La Brassée' */
   readonly name: string;
   /** site web du lieu */
   readonly url: string;
+  /** Adresse postale du lieu */
+  readonly address: ShowVenueAddress;
 }
 
 /** Informations d'un spectacle d'impro */
