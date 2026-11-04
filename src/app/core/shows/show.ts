@@ -12,6 +12,8 @@ export interface Show {
   readonly id: string;
   /** Date et heure du show */
   readonly startAt: Date;
+  /** Date et heure de fin du show — postérieure à `startAt`. */
+  readonly endAt: Date;
   /** Intitulé complet du show — ex. 'Cabaret KAOS-tic !'. */
   readonly title: string;
   /** Description de l'évènement — ex. 'Cabaret d'impro en 2 parties de 45 min'. */

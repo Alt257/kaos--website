@@ -7,6 +7,7 @@ const SHOW: Show = {
   id: 'brassee-2026-10-06',
   title: 'Cabaret KAOS-tik !',
   startAt: new Date('2026-10-06T19:30'),
+  endAt: new Date('2026-10-06T21:15'),
   description: "Cabaret d'impro avec une surprise en 2ième partie !",
   url: 'https://www.labrassee.cafe/scene',
   venue: { name: 'Café la Brassée', url: 'https://www.labrassee.cafe/' },
