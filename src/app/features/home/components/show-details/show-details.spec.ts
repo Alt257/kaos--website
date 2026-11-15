@@ -3,20 +3,17 @@ import localeFr from '@angular/common/locales/fr';
 import { LOCALE_ID } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Show } from '../../../../core/shows/show';
 import { toICalendar } from '../../../../core/shows/show-calendar';
+import { aShow, aVenue } from '../../../../core/shows/testing/show.fixtures';
 import { ShowDetails } from './show-details';
 
-const SHOW: Show = {
-  id: 'brassee-2026-11-03',
+// Date locale sans décalage : le DatePipe affiche dans le fuseau de la machine.
+const SHOW = aShow({
   title: 'Cabaret KAOS',
   startAt: new Date('2026-11-03T19:30'),
   endAt: new Date('2026-11-03T21:10'),
-  description: "Cabaret d'impro avec une surprise en 2ième partie !",
-  url: 'https://www.labrassee.cafe/scene',
-  venue: {
+  venue: aVenue({
     name: 'Café la Brassée',
-    url: 'https://www.labrassee.cafe/',
     address: {
       street: '2522 rue Beaubien Est',
       postalCode: 'H1Y 1G2',
@@ -25,8 +22,8 @@ const SHOW: Show = {
       country: 'Canada',
     },
     location: { latitude: 45.5492, longitude: -73.5912 },
-  },
-};
+  }),
+});
 
 registerLocaleData(localeFr, 'fr');
 

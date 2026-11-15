@@ -1,16 +1,16 @@
 import { Show } from './show';
 import { toICalendar } from './show-calendar';
+import { aShow, aVenue } from './testing/show.fixtures';
 
-const SHOW: Show = {
+const SHOW = aShow({
   id: 'show-42',
   title: 'Cabaret KAOS',
   startAt: new Date('2026-11-03T19:30-05:00'),
   endAt: new Date('2026-11-03T21:10-05:00'),
   description: "Cabaret d'impro en 2 parties",
   url: 'https://example.org/scene',
-  venue: {
+  venue: aVenue({
     name: 'Café la Brassée',
-    url: 'https://example.org/',
     address: {
       street: '2522 rue Beaubien Est',
       postalCode: 'H1Y 1G2',
@@ -18,9 +18,8 @@ const SHOW: Show = {
       region: 'QC',
       country: 'Canada',
     },
-    location: { latitude: 45.5492, longitude: -73.5912 },
-  },
-};
+  }),
+});
 
 /** Horodatage fixe pour `DTSTAMP`, donné à une heure locale non UTC. */
 const NOW = new Date('2026-10-01T08:05:09+02:00');

@@ -1,22 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { Show } from '../../../../core/shows/show';
+import { aShow, aVenue } from '../../../../core/shows/testing/show.fixtures';
 import { ShowCard } from './show-card';
 
-const SHOW: Show = {
-  id: 'brassee-2026-10-06',
+// Date locale sans décalage : le DatePipe affiche dans le fuseau de la machine.
+const SHOW = aShow({
   title: 'Cabaret KAOS-tik !',
   startAt: new Date('2026-10-06T19:30'),
   endAt: new Date('2026-10-06T21:10'),
-  description: "Cabaret d'impro avec une surprise en 2ième partie !",
-  url: 'https://www.labrassee.cafe/scene',
-  venue: {
-    name: 'Café la Brassée',
-    url: 'https://www.labrassee.cafe/',
-    address: { street: '2522 rue Beaubien Est', postalCode: 'H1Y 1G2', city: 'Montréal' },
-    location: { latitude: 45.5492, longitude: -73.5912 },
-  },
-};
+  venue: aVenue({ url: 'https://www.labrassee.cafe/' }),
+});
 
 describe('ShowCard', () => {
   let fixture: ComponentFixture<ShowCard>;
