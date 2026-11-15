@@ -68,5 +68,5 @@ Alors seuls les tests de shows.data.spec.ts peuvent échouer, s'il y a une erreu
 
 ## Points ouverts
 
-- [ ] Ordre avec [KWS-0120](../KWS-0120--show-venue-time-zone/STORY.md) : si KWS-0130 passe en premier, le commit 1 de KWS-0120 devra viser `shows.data.ts` et `testing/show.fixtures.ts` (un seul endroit où ajouter `timeZone`) au lieu de `shows.mock.ts` et des trois constantes `SHOW`.
+- [x] Ordre avec [KWS-0120](../KWS-0120--show-venue-time-zone/STORY.md) : si KWS-0130 passe en premier, le commit 1 de KWS-0120 devra viser `shows.data.ts` et `testing/show.fixtures.ts` (un seul endroit où ajouter `timeZone`) au lieu de `shows.mock.ts` et des trois constantes `SHOW`. → Fait : KWS-0130 réalisée en premier, plan de KWS-0120 mis à jour.
 - [x] L'horloge du filtre : on garde `Date.now()` (testé avec `vi.setSystemTime`), ou on injecte un jeton `CLOCK` dès maintenant ? → Décision : Date.now(), testé avec vi.setSystemTime.

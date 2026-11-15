@@ -15,7 +15,7 @@
 
 ## Contexte
 
-- Les dates du mock (`src/app/core/shows/shows.mock.ts`) sont des instants exacts : `new Date('2026-11-03T19:30-05:00')` = 19:30 à Montréal.
+- Les dates des spectacles (`src/app/core/shows/shows.data.ts`) sont des instants exacts : `new Date('2026-11-03T19:30-05:00')` = 19:30 à Montréal.
 - Le `DatePipe` les affiche dans le fuseau **du navigateur** : un visiteur en France voit « 4 nov. — 01:30 » au lieu de « 3 nov. — 19:30 ».
 - Affichages concernés : `src/app/features/home/components/show-card/show-card.html` (jour, mois, heure) et `src/app/features/home/components/show-details/show-details.html` (date, début, fin).
 - Le `.ics` n'est pas concerné : ses dates sont en UTC (`src/app/core/shows/show-calendar.ts`) et l'agenda du visiteur les convertit correctement.
@@ -47,7 +47,7 @@ Alors les deux affichent « 19:30 »
 
 ## Plan de commits
 
-- [ ] 1: `#FEAT! core/shows: ajout du fuseau horaire du lieu` — `src/app/core/shows/show.ts` (`timeZone: string` requis sur `ShowVenue`, JSDoc), `src/app/core/shows/shows.mock.ts` (`'America/Toronto'` sur `CAFE_LA_BRASSEE`), fixtures `SHOW` de `show-card.spec.ts`, `show-details.spec.ts` et de `show-calendar.spec.ts` si elle construit un lieu · tests `src/app/core/shows/shows.mock.spec.ts` : chaque lieu a un fuseau reconnu par `Intl.DateTimeFormat` (pas d'exception `RangeError`).
+- [ ] 1: `#FEAT! core/shows: ajout du fuseau horaire du lieu` — `src/app/core/shows/show.ts` (`timeZone: string` requis sur `ShowVenue`, JSDoc), `src/app/core/shows/shows.data.ts` (`'America/Toronto'` sur `CAFE_LA_BRASSEE`), `aVenue()` de `src/app/core/shows/testing/show.fixtures.ts` · tests `src/app/core/shows/shows.data.spec.ts` : chaque lieu a un fuseau reconnu par `Intl.DateTimeFormat` (pas d'exception `RangeError`).
 - [ ] 2: `#FEAT core/shows: calcul du décalage UTC d'une date dans un fuseau horaire` — `src/app/core/shows/time-zone.ts` (`utcOffset`), `src/app/core/shows/time-zone.spec.ts` · tests : `'-0500'` pour le 3 novembre 2026 à Montréal, `'-0400'` pour le 7 juillet 2026, `'+0000'` pour `'UTC'`, `'+0530'` pour `'Asia/Kolkata'` (décalage non entier), résultat indépendant du fuseau de la machine.
 - [ ] 3: `#FIX home: affichage des horaires à l'heure du lieu` — `show-card.ts` / `.html` (`computed` du décalage de `startAt`, passé aux trois `DatePipe`), `show-details.ts` / `.html` (décalages de `startAt` et `endAt`) · tests dans `show-card.spec.ts` et `show-details.spec.ts` : avec un lieu en `'Asia/Tokyo'` et un `startAt` en `-05:00`, l'heure affichée est celle de Tokyo, ce qui prouve que le fuseau du lieu est utilisé et non celui de la machine.
 
