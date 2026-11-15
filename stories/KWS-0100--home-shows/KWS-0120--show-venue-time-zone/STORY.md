@@ -1,12 +1,13 @@
-# KAOS-show-venue-time-zone — Afficher les horaires des spectacles à l'heure du lieu
+# KWS-0120 — Afficher les horaires des spectacles à l'heure du lieu
 
-| Champ      | Valeur                                                  |
-|------------|---------------------------------------------------------|
-| Type       | Bug                                                     |
-| Page       | Accueil (`features/home`)                               |
-| Dépend de  | [ShowDetailsModal](../ShowDetailsModal/STORY.md) (composant `ShowDetails`) |
-| Priorité   | À définir                                               |
-| Estimation | À définir                                               |
+| Champ      | Valeur                                                                         |
+| ---------- | ------------------------------------------------------------------------------ |
+| Type       | Bug                                                                            |
+| Epic       | [KWS-0100](../EPIC.md)                                                         |
+| Page       | Accueil (`features/home`)                                                      |
+| Dépend de  | [KWS-0110](../KWS-0110--show-details-modal/STORY.md) (composant `ShowDetails`) |
+| Priorité   | À définir                                                                      |
+| Estimation | À définir                                                                      |
 
 ## User story
 

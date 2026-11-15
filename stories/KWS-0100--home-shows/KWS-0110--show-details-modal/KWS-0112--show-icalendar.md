@@ -1,15 +1,15 @@
-# KAOS-show-details-modal-2 — Générer un fichier iCalendar (`.ics`) pour un spectacle
+# KWS-0112 — Générer un fichier iCalendar (`.ics`) pour un spectacle
 
-| Champ     | Valeur                                                                   |
-|-----------|--------------------------------------------------------------------------|
-| Type      | Sous-tâche                                                               |
-| Parent    | [ShowDetailsModal](STORY.md)                                          |
-| Dépend de | [ShowDomainModel](1-ShowDomainModel.md) (`endAt`, `venue.address`) |
+| Champ     | Valeur                                                                            |
+| --------- | --------------------------------------------------------------------------------- |
+| Type      | Sous-tâche                                                                        |
+| Parent    | [KWS-0110](STORY.md)                                                              |
+| Dépend de | [KWS-0111](KWS-0111--show-domain-model.md) (`endAt`, `venue.address`)             |
 | Fichiers  | `src/app/core/shows/show-calendar.ts`, `src/app/core/shows/show-calendar.spec.ts` |
 
 ## Objectif
 
-Fournir une **fonction pure** qui transforme un `Show` en contenu iCalendar, générée côté client (ce dépôt ne contient que le front, pas de backend). Le téléchargement et le bouton sont traités dans [ShowDetailsAddToCalendar](6-ShowDetailsAddToCalendar.md).
+Fournir une **fonction pure** qui transforme un `Show` en contenu iCalendar, générée côté client (ce dépôt ne contient que le front, pas de backend). Le téléchargement et le bouton sont traités dans [KWS-0116](KWS-0116--add-to-calendar-button.md).
 
 ## À faire
 
@@ -37,7 +37,7 @@ Fournir une **fonction pure** qui transforme un `Show` en contenu iCalendar, gé
 
 ## Plan de commits
 
-Hypothèses sur [ShowDomainModel](1-ShowDomainModel.md), supposée livrée avant le premier commit :
+Hypothèses sur [KWS-0111](KWS-0111--show-domain-model.md), supposée livrée avant le premier commit :
 
 - `src/app/core/shows/show.ts` exporte `Show` avec `endAt: Date` (requis, postérieur à `startAt`) et `ShowVenue` avec `address: ShowVenueAddress` (`street`, `postalCode`, `city`, `region?`, `country?`), toutes propriétés `readonly`.
 - `UPCOMING_SHOWS_MOCK` est à jour, mais la spec construit sa propre fixture `Show` locale (valeurs maîtrisées, dont des `,` `;` `\` et `\n` dans les textes) pour ne pas dépendre des valeurs du mock.

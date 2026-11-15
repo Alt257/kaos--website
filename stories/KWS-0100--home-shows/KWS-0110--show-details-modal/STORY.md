@@ -1,8 +1,9 @@
-# KAOS-show-details-modal — Afficher le détail d'un spectacle dans une fenêtre modale
+# KWS-0110 — Afficher le détail d'un spectacle dans une fenêtre modale
 
 | Champ      | Valeur                    |
-|------------|---------------------------|
+| ---------- | ------------------------- |
 | Type       | Story                     |
+| Epic       | [KWS-0100](../EPIC.md)    |
 | Page       | Accueil (`features/home`) |
 | Priorité   | À définir                 |
 | Estimation | À définir                 |
@@ -19,13 +20,13 @@
 
 ## Sous-tâches (dans l'ordre de réalisation)
 
-- [x] 1: [ShowDomainModel](1-ShowDomainModel.md) — enrichir le modèle `Show` / `ShowVenue` et le mock
-- [x] 2: [ShowCalendar](2-ShowCalendar.md) — fonction pure de génération `.ics` · *dépend de 1*
-- [x] 3: [ShowCardSelection](3-ShowCardSelection.md) — rendre la carte cliquable et émettre la sélection · *indépendante, parallélisable avec 1 et 2*
-- [x] 4: [ShowDetailsDialog](4-ShowDetailsDialog.md) — composant `ShowDetails` : `<dialog>`, contenu, fermeture · *dépend de 1*
-- [x] 5: [ShowDetailsMap](5-ShowDetailsMap.md) — carte du lieu dans la modale · *dépend de 4*
-- [x] 6: [ShowDetailsAddToCalendar](6-ShowDetailsAddToCalendar.md) — bouton « Ajouter à mon agenda » · *dépend de 2 et 4*
-- [x] 7: [HomeShowDetailsIntegration](7-HomeShowDetailsIntegration.md) — brancher la modale dans `Home` · *dépend de 3 et 4 (5 et 6 pour la recette complète)*
+- [x] KWS-0111: [show-domain-model](KWS-0111--show-domain-model.md) — enrichir le modèle `Show` / `ShowVenue` et le mock
+- [x] KWS-0112: [show-icalendar](KWS-0112--show-icalendar.md) — fonction pure de génération `.ics` · _dépend de KWS-0111_
+- [x] KWS-0113: [show-card-selection](KWS-0113--show-card-selection.md) — rendre la carte cliquable et émettre la sélection · _indépendante, parallélisable avec KWS-0111 et KWS-0112_
+- [x] KWS-0114: [show-details-dialog](KWS-0114--show-details-dialog.md) — composant `ShowDetails` : `<dialog>`, contenu, fermeture · _dépend de KWS-0111_
+- [x] KWS-0115: [venue-map](KWS-0115--venue-map.md) — carte du lieu dans la modale · _dépend de KWS-0114_
+- [x] KWS-0116: [add-to-calendar-button](KWS-0116--add-to-calendar-button.md) — bouton « Ajouter à mon agenda » · _dépend de KWS-0112 et KWS-0114_
+- [x] KWS-0117: [home-integration](KWS-0117--home-integration.md) — brancher la modale dans `Home` · _dépend de KWS-0113 et KWS-0114 (KWS-0115 et KWS-0116 pour la recette complète)_
 
 ## Critères d'acceptation (recette de bout en bout)
 

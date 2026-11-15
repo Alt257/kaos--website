@@ -7,21 +7,37 @@ description: Transforme une demande (texte libre ou story existante dans stories
 
 Processus en étapes, à suivre dans l'ordre. **Ce skill est appelé à évoluer.** Si la story a déjà ses plans de commits, reprendre directement à l'étape 4, à la première case non cochée.
 
-Entrée (`args`) : une demande en texte libre **ou** le chemin d'une story existante (`stories/<Nom>/STORY.md`).
+Entrée (`args`) : une demande en texte libre **ou** le chemin d'une story existante (`stories/KWS-<epic>--<epic-slug>/KWS-<story>--<story-slug>/STORY.md`).
 
-## Arborescence
+## Arborescence et numérotation
 
 ```
-stories/<Nom>/STORY.md                  # ticket parent (ou ticket unique sans découpage)
-stories/<Nom>/<n>-<SousTache>.md        # une sous-tâche, n = son ordre dans la liste du parent
+stories/
+  KWS-0100--epic-slug/                    # epic : un dossier par grosse modification
+    EPIC.md                               # liste des stories de l'epic, avec leur état
+    KWS-0110--story-slug/                 # story (ou bug) : un dossier, même sans sous-tâches
+      STORY.md                            # ticket de la story
+      KWS-0111--sub-task-slug.md          # sous-tâches, dans l'ordre de réalisation
+      KWS-0112--sub-task-slug.md
+    KWS-0120--story-slug/
+      STORY.md
+  KWS-0200--epic-slug/
+    ...
 ```
 
-Noms en PascalCase, préfixés par l'ordre pour les sous-tâches (ex. `stories/ShowDetailsModal/4-ShowDetailsDialog.md`). Si l'ordre de la liste change, renommer les fichiers (`git mv`) et mettre à jour tous les liens. Identifiant de ticket : `KAOS-<nom-en-kebab>` pour le parent, `KAOS-<nom-en-kebab>-<n>` pour la sous-tâche n.
+- **Identifiant** : préfixe `KWS`, tiret, numéro sur 4 chiffres (`KWS-0114`). Il sert de titre (`# KWS-0114 — <titre>`) et de préfixe de fichier ou de dossier, séparé du slug par **deux** tirets.
+- **Epic** : la centaine suivant le plus grand epic existant (`KWS-0100`, puis `KWS-0200`…).
+- **Story** : la dizaine suivant la plus grande story de l'epic (`KWS-0110`, puis `KWS-0120`…). Une story isolée va dans l'epic existant le plus proche. S'il n'y en a aucun, créer un epic (demander à l'utilisateur en cas de doute).
+- **Sous-tâche** : +1 à partir de la story (`KWS-0111`, `KWS-0112`…), donc **9 au maximum**. Au-delà, scinder la story en deux.
+- **Slugs** en kebab-case anglais, courts. Ne pas répéter le slug du parent (`venue-map`, pas `show-details-venue-map`).
+- Un numéro attribué ne change plus. Si l'ordre de réalisation change, réordonner la liste du parent sans renommer les fichiers.
+- Chaque nouvelle story est ajoutée à la liste de son `EPIC.md`, et sa case y est cochée quand la story est terminée.
 
 ## Conventions de rédaction
 
-- **Listes ordonnées avec cases à cocher** — numéro suivi de `:` (jamais `1.`) :
-  - sous-tâches : `- [ ] 1: [Nom](1-Nom.md) — résumé · *dépend de 1 et 2*`
+- **Listes ordonnées avec cases à cocher** — identifiant ou numéro suivi de `:` (jamais `1.`) :
+  - stories (dans `EPIC.md`) : `- [ ] KWS-0110: [story-slug](KWS-0110--story-slug/STORY.md) — résumé`
+  - sous-tâches : `- [ ] KWS-0113: [sub-task-slug](KWS-0113--sub-task-slug.md) — résumé · *dépend de KWS-0111 et KWS-0112*`
   - commits : `` - [ ] 1: `#FEAT core/shows: message` — fichiers · tests ``
 - Paragraphes et puces sur **une seule ligne**, sans retour à la ligne forcé.
 - Blocs Gherkin **sans indentation**.
@@ -30,19 +46,19 @@ Noms en PascalCase, préfixés par l'ordre pour les sous-tâches (ex. `stories/S
 
 ## Étape 1 — Story
 
-1. Si la story existe, la lire. Sinon, la créer dans `stories/<Nom>/STORY.md`.
+1. Si la story existe, la lire. Sinon, la créer dans `stories/KWS-<epic>--<epic-slug>/KWS-<story>--<story-slug>/STORY.md` (voir « Arborescence et numérotation »). Créer l'epic et son `EPIC.md` si besoin, et y ajouter la story.
 2. Explorer le code concerné (agent `Explore` si plusieurs zones, sinon Glob/Grep/Read directs) pour citer des chemins, composants et modèles **qui existent**.
-3. Gabarit : tableau d'en-tête (Type, Page, Priorité, Estimation) · User story (une ligne : *En tant que… je veux… afin de…*) · Contexte · Périmètre · Critères d'acceptation (Gherkin) · Hors périmètre · Points ouverts.
+3. Gabarit : tableau d'en-tête (Type, Epic (lien `../EPIC.md`), Page, Priorité, Estimation) · User story (une ligne : *En tant que… je veux… afin de…*) · Contexte · Périmètre · Critères d'acceptation (Gherkin) · Hors périmètre · Points ouverts.
 4. Lever les ambiguïtés bloquantes avec `AskUserQuestion`. Les autres vont dans « Points ouverts ».
 
 ## Étape 2 — Découpage en sous-tâches (seulement si nécessaire)
 
 Découper si la story touche plusieurs couches ou composants, contient des parties parallélisables, ou demande plus de ~3 commits. Sinon, passer à l'étape 3 sur la story elle-même.
 
-**Chaque sous-tâche** (`stories/<Nom>/<n>-<SousTache>.md`) doit pouvoir être confiée seule à un sous-agent :
+**Chaque sous-tâche** (`KWS-<n>--<sub-task-slug>.md`, dans le dossier de la story) doit pouvoir être confiée seule à un sous-agent :
 
-- titre `# KAOS-<nom>-<n> — <titre>` ;
-- tableau : Type (Sous-tâche), Parent (lien `STORY.md`), Dépend de (liens `<n>-<SousTache>.md`), Fichiers ;
+- titre `# KWS-<n> — <titre>` ;
+- tableau : Type (Sous-tâche), Parent (lien `STORY.md`), Dépend de (liens `KWS-<n>--<sub-task-slug>.md`), Fichiers ;
 - Objectif · À faire · Tests attendus · Critères d'acceptation (citer les scénarios parents par leur nom) · Points ouverts (ceux qui la concernent) · Hors périmètre si utile.
 
 **Le parent ne garde que le minimum** : en-tête, user story, contexte court, liste ordonnée des sous-tâches avec leurs dépendances, critères Gherkin de bout en bout, hors périmètre, et « Points ouverts : voir chaque sous-tâche ». Supprimer du parent tout détail déplacé dans une sous-tâche.
@@ -71,7 +87,7 @@ Ajouter à chaque sous-tâche (ou à la story si elle n'est pas découpée) une 
 
 ### Brief type d'un sous-agent
 
-> Tu rédiges le plan de commits de la sous-tâche `stories/<Nom>/<n>-<SousTache>.md` (ticket parent : `stories/<Nom>/STORY.md`). Lis d'abord `CLAUDE.md`, le ticket parent, ta sous-tâche et les sous-tâches dont elle dépend, puis le code existant des fichiers listés. Ne modifie **que** ta sous-tâche : ajoute une section `## Plan de commits` juste avant « Points ouverts » (ou en fin de fichier). Ne touche pas au code. <coller ici les sections « Conventions de rédaction » et « Règles d'un commit » de ce skill>. Si tu dois faire une hypothèse sur ce que livre une sous-tâche dont tu dépends, écris-la dans ton plan. Réponds en 5 lignes maximum : nombre de commits, fichiers touchés, hypothèses.
+> Tu rédiges le plan de commits de la sous-tâche `<dossier-story>/KWS-<n>--<sub-task-slug>.md` (ticket parent : `<dossier-story>/STORY.md`). Lis d'abord `CLAUDE.md`, le ticket parent, ta sous-tâche et les sous-tâches dont elle dépend, puis le code existant des fichiers listés. Ne modifie **que** ta sous-tâche : ajoute une section `## Plan de commits` juste avant « Points ouverts » (ou en fin de fichier). Ne touche pas au code. <coller ici les sections « Conventions de rédaction » et « Règles d'un commit » de ce skill>. Si tu dois faire une hypothèse sur ce que livre une sous-tâche dont tu dépends, écris-la dans ton plan. Réponds en 5 lignes maximum : nombre de commits, fichiers touchés, hypothèses.
 
 Fin de l'étape 3 : résumer à l'utilisateur ce qui a été créé (arborescence, nombre de commits par sous-tâche, points ouverts bloquants) et lui demander s'il faut lancer l'étape 4. Signaler les points ouverts qui changent le code ; les autres peuvent rester provisoires et seront corrigés par des `#FIX`.
 
@@ -80,19 +96,20 @@ Fin de l'étape 3 : résumer à l'utilisateur ce qui a été créé (arborescenc
 ### Préparation (une fois par story)
 
 - Partir de `dev` à jour et créer la branche `feat/<nom-en-kebab>` (ex. `feat/show-details-modal`). Ne jamais fusionner : c'est l'utilisateur qui fusionne.
-- `stories/` est versionné. Premier commit : `#CHORE stories: ajout de la story <Nom>`, avec le ticket parent, les sous-tâches et leurs plans.
+- `stories/` est versionné. Premier commit : `#CHORE stories: ajout de la story KWS-<story>`, avec le ticket parent (et l'`EPIC.md` mis à jour), les sous-tâches et leurs plans.
 - Node : préfixer chaque commande par `export PATH="/c/Program Files/nodejs:$PATH"` (voir `CLAUDE.md`).
 
 ### Une sous-tâche = un sous-agent
 
 Suivre la liste du parent, **une sous-tâche à la fois**, sans parallélisme : les commits partagent la même branche et le même index git. Chaque sous-tâche est confiée à un sous-agent `general-purpose`, ce qui garde la conversation principale légère. Brief type :
 
-> Tu implémentes la sous-tâche `stories/<Nom>/<n>-<SousTache>.md` sur la branche `feat/<nom>` du dépôt (ticket parent : `stories/<Nom>/STORY.md`). Lis `CLAUDE.md`, ta sous-tâche et les sous-tâches dont elle dépend, puis le code réellement livré par ces dernières : il fait foi sur les hypothèses écrites dans ton plan. Réalise les commits de ta section « Plan de commits » dans l'ordre. Pour chaque commit : écrire le code et ses tests ; lancer `npx ng test --watch=false` puis `npm run build` (avec `export PATH="/c/Program Files/nodejs:$PATH"`) et `npx prettier --check` sur ses fichiers ; cocher la case du commit dans ta sous-tâche ; `git add` des seuls fichiers concernés, y compris ta sous-tâche ; commiter avec le message exact du plan, suivi de la ligne `Co-Authored-By` demandée par la session. Si une hypothèse du plan est fausse, adapte le code et corrige la ligne du plan dans le même commit. Si un test ou le build échoue et que tu ne sais pas corriger dans le périmètre du commit, **arrête-toi sans commiter** et explique pourquoi. Jamais de `--no-verify`, d'`any`, de `!` non nul ni de `@ts-ignore`. Ne modifie aucun autre fichier de `stories/`. Réponds en 8 lignes maximum : commits faits (hash + message), écarts au plan, points à signaler.
+> Tu implémentes la sous-tâche `<dossier-story>/KWS-<n>--<sub-task-slug>.md` sur la branche `feat/<nom>` du dépôt (ticket parent : `<dossier-story>/STORY.md`). Lis `CLAUDE.md`, ta sous-tâche et les sous-tâches dont elle dépend, puis le code réellement livré par ces dernières : il fait foi sur les hypothèses écrites dans ton plan. Réalise les commits de ta section « Plan de commits » dans l'ordre. Pour chaque commit : écrire le code et ses tests ; lancer `npx ng test --watch=false` puis `npm run build` (avec `export PATH="/c/Program Files/nodejs:$PATH"`) et `npx prettier --check` sur ses fichiers ; cocher la case du commit dans ta sous-tâche ; `git add` des seuls fichiers concernés, y compris ta sous-tâche ; commiter avec le message exact du plan, suivi de la ligne `Co-Authored-By` demandée par la session. Si une hypothèse du plan est fausse, adapte le code et corrige la ligne du plan dans le même commit. Si un test ou le build échoue et que tu ne sais pas corriger dans le périmètre du commit,
+> **arrête-toi sans commiter** et explique pourquoi. Jamais de `--no-verify`, d'`any`, de `!` non nul ni de `@ts-ignore`. Ne modifie aucun autre fichier de `stories/`. Réponds en 8 lignes maximum : commits faits (hash + message), écarts au plan, points à signaler.
 
 ### Après chaque sous-tâche (conversation principale)
 
 1. Vérifier le résultat : `git log --oneline` et `git status` (arbre propre), et relire rapidement le diff de la sous-tâche.
-2. Cocher la sous-tâche dans le ticket parent (commit `#CHORE stories: <SousTache> terminée`).
+2. Cocher la sous-tâche dans le ticket parent (commit `#CHORE stories: KWS-<n> terminée`). À la dernière sous-tâche, cocher aussi la story dans `EPIC.md`.
 3. Si le code livré diffère des hypothèses des sous-tâches suivantes (noms, signatures), corriger leurs plans dans ce même commit.
 4. **Pause** : résumer à l'utilisateur (commits, écarts, points ouverts) et attendre son feu vert pour la sous-tâche suivante.
 

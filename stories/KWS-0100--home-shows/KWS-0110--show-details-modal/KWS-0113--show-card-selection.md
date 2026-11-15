@@ -1,15 +1,15 @@
-# KAOS-show-details-modal-3 — Rendre la `ShowCard` cliquable et émettre la sélection
+# KWS-0113 — Rendre la `ShowCard` cliquable et émettre la sélection
 
-| Champ     | Valeur                                                    |
-|-----------|-----------------------------------------------------------|
-| Type      | Sous-tâche                                                |
-| Parent    | [ShowDetailsModal](STORY.md)                           |
-| Dépend de | —                                                         |
+| Champ     | Valeur                                                                       |
+| --------- | ---------------------------------------------------------------------------- |
+| Type      | Sous-tâche                                                                   |
+| Parent    | [KWS-0110](STORY.md)                                                         |
+| Dépend de | —                                                                            |
 | Fichiers  | `src/app/features/home/components/show-card/show-card.{ts,html,css,spec.ts}` |
 
 ## Objectif
 
-Un clic (ou Entrée / Espace au clavier) sur une `ShowCard`, quelle que soit sa variante, signale au parent que ce spectacle est sélectionné. L'ouverture de la modale elle-même est faite par [HomeShowDetailsIntegration](7-HomeShowDetailsIntegration.md).
+Un clic (ou Entrée / Espace au clavier) sur une `ShowCard`, quelle que soit sa variante, signale au parent que ce spectacle est sélectionné. L'ouverture de la modale elle-même est faite par [KWS-0117](KWS-0117--home-integration.md).
 
 ## Situation actuelle
 
@@ -43,6 +43,6 @@ Un clic (ou Entrée / Espace au clavier) sur une `ShowCard`, quelle que soit sa 
 Hypothèses :
 
 - Pas de `!` : ajouter un output optionnel ne casse aucun appelant ; `home.html` (`<app-show-card [show]="show" variant="compact" />` et `<app-show-card [show]="show" />`) n'est pas modifié dans cette sous-tâche.
-- Régression transitoire assumée : la carte compacte du hero ne fait plus défiler vers `#show-card__<id>` tant que [HomeShowDetailsIntegration](7-HomeShowDetailsIntegration.md) n'a pas branché `(selected)` ; aucun autre code ni test (`home.spec.ts`) ne dépend de `.show-card__link`.
+- Régression transitoire assumée : la carte compacte du hero ne fait plus défiler vers `#show-card__<id>` tant que [KWS-0117](KWS-0117--home-integration.md) n'a pas branché `(selected)` ; aucun autre code ni test (`home.spec.ts`) ne dépend de `.show-card__link`.
 - Entrée / Espace sont gérés nativement par le `<button>` : pas de `keydown` à écrire ni à tester ; le scénario clavier complet (ouverture de la modale, focus à l'intérieur) relève de la sous-tâche 7.
 - Le test « n'émet rien » s'abonne à `fixture.componentInstance.selected` et clique sur le lien du lieu ; la navigation vers l'URL externe n'est pas déclenchée par jsdom.

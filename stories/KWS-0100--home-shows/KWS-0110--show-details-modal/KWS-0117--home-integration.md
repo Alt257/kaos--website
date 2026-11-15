@@ -1,11 +1,11 @@
-# KAOS-show-details-modal-7 — Brancher la modale de détail dans la page d'accueil
+# KWS-0117 — Brancher la modale de détail dans la page d'accueil
 
-| Champ     | Valeur                                                                                         |
-|-----------|------------------------------------------------------------------------------------------------|
-| Type      | Sous-tâche                                                                                     |
-| Parent    | [ShowDetailsModal](STORY.md)                                                                |
-| Dépend de | [ShowCardSelection](3-ShowCardSelection.md), [ShowDetailsDialog](4-ShowDetailsDialog.md) |
-| Fichiers  | `src/app/features/home/home.{ts,html,css,spec.ts}`                                             |
+| Champ     | Valeur                                                                                     |
+| --------- | ------------------------------------------------------------------------------------------ |
+| Type      | Sous-tâche                                                                                 |
+| Parent    | [KWS-0110](STORY.md)                                                                       |
+| Dépend de | [KWS-0113](KWS-0113--show-card-selection.md), [KWS-0114](KWS-0114--show-details-dialog.md) |
+| Fichiers  | `src/app/features/home/home.{ts,html,css,spec.ts}`                                         |
 
 ## Objectif
 

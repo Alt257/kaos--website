@@ -1,10 +1,10 @@
-# KAOS-show-details-modal-1 — Enrichir le modèle de domaine des spectacles
+# KWS-0111 — Enrichir le modèle de domaine des spectacles
 
-| Champ     | Valeur                                       |
-|-----------|----------------------------------------------|
-| Type      | Sous-tâche                                   |
-| Parent    | [ShowDetailsModal](STORY.md)              |
-| Dépend de | —                                            |
+| Champ     | Valeur                                                                                              |
+| --------- | --------------------------------------------------------------------------------------------------- |
+| Type      | Sous-tâche                                                                                          |
+| Parent    | [KWS-0110](STORY.md)                                                                                |
+| Dépend de | —                                                                                                   |
 | Fichiers  | `src/app/core/shows/show.ts`, `src/app/core/shows/shows.mock.ts`, specs qui construisent des `Show` |
 
 ## Objectif
@@ -12,7 +12,7 @@
 Ajouter au modèle les informations nécessaires à la modale de détail et qui manquent aujourd'hui.
 
 | Besoin                     | Disponible aujourd'hui       |
-|----------------------------|------------------------------|
+| -------------------------- | ---------------------------- |
 | Titre                      | ✅ `title`                   |
 | Date + heure de début      | ✅ `startAt`                 |
 | Heure de fin               | ❌ à ajouter                 |

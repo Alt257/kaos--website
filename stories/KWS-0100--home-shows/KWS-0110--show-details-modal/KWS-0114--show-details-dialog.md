@@ -1,15 +1,15 @@
-# KAOS-show-details-modal-4 — Composant `ShowDetails` : modale `<dialog>` et contenu
+# KWS-0114 — Composant `ShowDetails` : modale `<dialog>` et contenu
 
-| Champ     | Valeur                                                    |
-|-----------|-----------------------------------------------------------|
-| Type      | Sous-tâche                                                |
-| Parent    | [ShowDetailsModal](STORY.md)                           |
-| Dépend de | [ShowDomainModel](1-ShowDomainModel.md)            |
+| Champ     | Valeur                                                                                       |
+| --------- | -------------------------------------------------------------------------------------------- |
+| Type      | Sous-tâche                                                                                   |
+| Parent    | [KWS-0110](STORY.md)                                                                         |
+| Dépend de | [KWS-0111](KWS-0111--show-domain-model.md)                                                   |
 | Fichiers  | `src/app/features/home/components/show-details/show-details.{ts,html,css,spec.ts}` (nouveau) |
 
 ## Objectif
 
-Créer le composant de la modale de détail d'un spectacle : structure `<dialog>`, contenu textuel, fermeture, style. La carte et le bouton d'agenda y ont leur **emplacement** mais sont réalisés dans [ShowDetailsMap](5-ShowDetailsMap.md) et [ShowDetailsAddToCalendar](6-ShowDetailsAddToCalendar.md).
+Créer le composant de la modale de détail d'un spectacle : structure `<dialog>`, contenu textuel, fermeture, style. La carte et le bouton d'agenda y ont leur **emplacement** mais sont réalisés dans [KWS-0115](KWS-0115--venue-map.md) et [KWS-0116](KWS-0116--add-to-calendar-button.md).
 
 ## Conventions
 
@@ -64,7 +64,7 @@ Plus un bouton **Fermer** (icône ✕ avec libellé accessible).
 
 ## Plan de commits
 
-Hypothèses sur [ShowDomainModel](1-ShowDomainModel.md), supposée livrée avant le premier commit : `Show.endAt: Date`, `ShowVenue.address: ShowVenueAddress` (`street`, `postalCode`, `city`, `region?`, `country?`) et `ShowVenue.location` (`latitude`, `longitude`), tous requis et `readonly` dans `src/app/core/shows/show.ts`. Aucune fixture partagée n'est supposée : la spec déclare sa propre constante `SHOW`, comme `show-card.spec.ts`. Si les noms livrés diffèrent, adapter le template et la fixture du commit 2.
+Hypothèses sur [KWS-0111](KWS-0111--show-domain-model.md), supposée livrée avant le premier commit : `Show.endAt: Date`, `ShowVenue.address: ShowVenueAddress` (`street`, `postalCode`, `city`, `region?`, `country?`) et `ShowVenue.location` (`latitude`, `longitude`), tous requis et `readonly` dans `src/app/core/shows/show.ts`. Aucune fixture partagée n'est supposée : la spec déclare sa propre constante `SHOW`, comme `show-card.spec.ts`. Si les noms livrés diffèrent, adapter le template et la fixture du commit 2.
 
 Constats sur le code existant, pris en compte dans le plan :
 
