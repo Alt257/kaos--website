@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { UPCOMING_SHOWS_MOCK } from '../../core/shows/shows.mock';
+import { SHOWS } from '../../core/shows/shows.data';
 import { Home } from './home';
 
 /**
@@ -79,7 +79,7 @@ describe('Home', () => {
   });
 
   describe('sélection d’un spectacle', () => {
-    const [nextShow, secondShow] = UPCOMING_SHOWS_MOCK;
+    const [nextShow, secondShow] = SHOWS;
 
     it('ouvre la modale du prochain spectacle depuis la carte compacte', async () => {
       await select('.hero__next-show app-show-card');
@@ -122,7 +122,7 @@ describe('Home', () => {
     });
 
     it('rend le focus au bouton de la carte de la liste à la fermeture', async () => {
-      const [, secondShow] = UPCOMING_SHOWS_MOCK;
+      const [, secondShow] = SHOWS;
       const button = await select(`#every-next-shows #show-card__${secondShow.id}`);
       query<HTMLButtonElement>('.show-details__close').focus();
 

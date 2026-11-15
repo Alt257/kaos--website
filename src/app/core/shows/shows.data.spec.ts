@@ -1,7 +1,7 @@
-import { UPCOMING_SHOWS_MOCK } from './shows.mock';
+import { SHOWS } from './shows.data';
 
-describe('UPCOMING_SHOWS_MOCK', () => {
-  const shows = UPCOMING_SHOWS_MOCK.map((show) => [show.id, show] as const);
+describe('SHOWS', () => {
+  const shows = SHOWS.map((show) => [show.id, show] as const);
 
   it.each(shows)('%s se termine après avoir commencé', (_id, show) => {
     expect(show.endAt.getTime()).toBeGreaterThan(show.startAt.getTime());

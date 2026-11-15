@@ -14,7 +14,10 @@ const CAFE_LA_BRASSEE: ShowVenue = {
   location: { latitude: 45.5492, longitude: -73.5912 },
 };
 
-export const UPCOMING_SHOWS_MOCK: readonly Show[] = [
+/**
+ * Spectacles de la troupe : contenu réel du site, provisoire en attendant le backend.
+ */
+export const SHOWS: readonly Show[] = [
   {
     id: 'brassee-2026-12-01',
     title: 'Cabaret KAOS',

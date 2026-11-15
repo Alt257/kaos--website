@@ -1,7 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, computed, DestroyRef, effect, inject, signal, viewChild } from '@angular/core';
 import { Show } from '../../core/shows/show';
-import { UPCOMING_SHOWS_MOCK } from '../../core/shows/shows.mock';
+import { SHOWS } from '../../core/shows/shows.data';
 import { ShowCard } from './components/show-card/show-card';
 import { ShowDetails } from './components/show-details/show-details';
 
@@ -12,7 +12,7 @@ import { ShowDetails } from './components/show-details/show-details';
   styleUrl: './home.css',
 })
 export class Home {
-  protected readonly upcomingShows = signal<readonly Show[]>(UPCOMING_SHOWS_MOCK);
+  protected readonly upcomingShows = signal<readonly Show[]>(SHOWS);
 
   protected readonly nextShow = computed(() => this.upcomingShows().at(0));
 
