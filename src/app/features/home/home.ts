@@ -1,7 +1,8 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, computed, DestroyRef, effect, inject, signal, viewChild } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { Show } from '../../core/shows/show';
-import { SHOWS } from '../../core/shows/shows.data';
+import { ShowRepository } from '../../core/shows/show-repository';
 import { ShowCard } from './components/show-card/show-card';
 import { ShowDetails } from './components/show-details/show-details';
 
@@ -12,7 +13,9 @@ import { ShowDetails } from './components/show-details/show-details';
   styleUrl: './home.css',
 })
 export class Home {
-  protected readonly upcomingShows = signal<readonly Show[]>(SHOWS);
+  protected readonly upcomingShows = toSignal(inject(ShowRepository).upcomingShows(), {
+    initialValue: [],
+  });
 
   protected readonly nextShow = computed(() => this.upcomingShows().at(0));
 

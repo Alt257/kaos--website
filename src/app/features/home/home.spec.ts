@@ -1,7 +1,13 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { of } from 'rxjs';
 
-import { SHOWS } from '../../core/shows/shows.data';
+import { Show } from '../../core/shows/show';
+import { ShowRepository } from '../../core/shows/show-repository';
+import { aShow } from '../../core/shows/testing/show.fixtures';
 import { Home } from './home';
+
+const FIRST_SHOW = aShow({ id: 'first', title: 'Premier cabaret' });
+const SECOND_SHOW = aShow({ id: 'second', title: 'Second cabaret' });
 
 /**
  * jsdom n'implémente pas `showModal()` / `close()` : `showModal` pose l'attribut `open`,
@@ -31,6 +37,10 @@ describe('Home', () => {
   let component: Home;
   let fixture: ComponentFixture<Home>;
   let restoreDialog: () => void;
+  /** Spectacles renvoyés par le faux `ShowRepository`. */
+  let shows: readonly Show[];
+
+  const fakeRepository: ShowRepository = { upcomingShows: () => of(shows) };
 
   const query = <T extends Element>(selector: string): T => {
     const element: T | null = fixture.nativeElement.querySelector(selector);
@@ -58,9 +68,11 @@ describe('Home', () => {
 
   beforeEach(async () => {
     restoreDialog = stubDialog();
+    shows = [FIRST_SHOW, SECOND_SHOW];
 
     await TestBed.configureTestingModule({
       imports: [Home],
+      providers: [{ provide: ShowRepository, useValue: fakeRepository }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Home);
@@ -78,8 +90,25 @@ describe('Home', () => {
     expect(details()).toBeNull();
   });
 
+  it('liste les spectacles du dépôt et met le premier en « Prochain rendez-vous »', () => {
+    expect(query('.hero__next-show').textContent).toContain('Prochain rendez-vous');
+    expect(query('.hero__next-show #show-card__first--compact')).toBeTruthy();
+    expect(query('#every-next-shows #show-card__first')).toBeTruthy();
+    expect(query('#every-next-shows #show-card__second')).toBeTruthy();
+  });
+
+  it("n'affiche pas « Prochain rendez-vous » sans spectacle à venir", async () => {
+    shows = [];
+    fixture = TestBed.createComponent(Home);
+    await fixture.whenStable();
+
+    expect(fixture.nativeElement.querySelector('.hero__next-show')).toBeNull();
+    expect(fixture.nativeElement.querySelector('app-show-card')).toBeNull();
+  });
+
   describe('sélection d’un spectacle', () => {
-    const [nextShow, secondShow] = SHOWS;
+    const nextShow = FIRST_SHOW;
+    const secondShow = SECOND_SHOW;
 
     it('ouvre la modale du prochain spectacle depuis la carte compacte', async () => {
       await select('.hero__next-show app-show-card');
@@ -122,7 +151,7 @@ describe('Home', () => {
     });
 
     it('rend le focus au bouton de la carte de la liste à la fermeture', async () => {
-      const [, secondShow] = SHOWS;
+      const secondShow = SECOND_SHOW;
       const button = await select(`#every-next-shows #show-card__${secondShow.id}`);
       query<HTMLButtonElement>('.show-details__close').focus();
 
