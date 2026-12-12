@@ -18,22 +18,13 @@ const CAFE_LA_BRASSEE: ShowVenue = {
  * Spectacles de la troupe : contenu réel du site, provisoire en attendant le backend.
  */
 export const SHOWS: readonly Show[] = [
-  {
-    id: 'brassee-2026-12-01',
-    title: 'Cabaret KAOS',
-    startAt: new Date('2026-12-01T19:30-05:00'),
-    endAt: new Date('2026-12-01T21:10-05:00'),
-    description: "Cabaret d'impro avec une surprise en 2ième partie !",
-    url: 'https://www.labrassee.cafe/scene',
-    venue: CAFE_LA_BRASSEE,
-  },
-  {
-    id: 'brassee-2027-01-05',
-    title: 'Cabaret KAOS',
-    startAt: new Date('2027-01-05T19:30-05:00'),
-    endAt: new Date('2027-01-05T21:10-05:00'),
-    description: "Cabaret d'impro avec une surprise en 2ième partie !",
-    url: 'https://www.labrassee.cafe/scene',
-    venue: CAFE_LA_BRASSEE,
-  },
+  // {
+  //   id: 'brassee-2027-01-05',
+  //   title: 'Kabaret K.A.O.S.',
+  //   startAt: new Date('2027-01-05T19:30-05:00'),
+  //   endAt: new Date('2027-01-05T21:10-05:00'),
+  //   description: 'Le Kabaret K.A.O.S. présente sa thématique de janvier 2027 : LE TEMPS',
+  //   url: 'https://www.labrassee.cafe/scene',
+  //   venue: CAFE_LA_BRASSEE,
+  // },
 ];
