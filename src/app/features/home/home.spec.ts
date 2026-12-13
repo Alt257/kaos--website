@@ -102,7 +102,7 @@ describe('Home', () => {
     fixture = TestBed.createComponent(Home);
     await fixture.whenStable();
 
-    expect(fixture.nativeElement.querySelector('.hero__next-show')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.hero__texts__next-show')).toBeNull();
     expect(fixture.nativeElement.querySelector('app-show-card')).toBeNull();
   });
 

@@ -20,7 +20,7 @@
 }
 
 /* Style commun des panneaux / cartes vitrées */
-.hero__description,
+.hero__texts,
 .spotlight,
 .about,
 .construction {
@@ -62,7 +62,7 @@ h3 {
 }
 
 .section-label,
-.description__title {
+.presentation__title {
   margin: 0 0 0.75rem;
   color: #f4a340;
   font-weight: 800;
@@ -85,7 +85,7 @@ h3 {
   grid-template-columns: 2fr 1fr;
   grid-template-areas:
     'logo visual'
-    'description description';
+    'texts texts';
   gap: clamp(1rem, 3vw, 1.5rem);
   align-items: end;
 }
@@ -111,36 +111,43 @@ h3 {
   filter: drop-shadow(0 2rem 2.5rem rgba(0, 0, 0, 0.4));
 }
 
-.hero__description {
-  grid-area: description;
+.hero__texts {
+  grid-area: texts;
   display: grid;
   grid-template-areas:
-    'title next-show'
-    'text next-show'
+    'news next-show'
+    'presentation presentation'
     'actions actions';
   gap: 2.1rem;
 }
 
-.description__title {
+.hero__texts__news {
+  grid-area: news;
+}
+
+.hero__texts__presentation {
+  grid-area: presentation;
+}
+
+.presentation__title {
   grid-area: title;
   font-size: 1.4rem;
 }
 
-.description__text {
+.presentation__text {
   grid-area: text;
-  color: #f8e5d0;
   font-size: clamp(1.1rem, 2vw, 1.35rem);
   line-height: 1.65;
 }
 
-.hero__next-show {
+.hero__texts__next-show {
   grid-area: next-show;
   display: flex;
   flex-direction: column;
   align-items: start;
 }
 
-.hero__actions {
+.hero__texts__actions {
   grid-area: actions;
   display: flex;
   flex-wrap: wrap;
@@ -254,7 +261,7 @@ h3 {
 }
 
 @media (max-width: 768px) {
-  .hero__description {
+  .hero__texts__presentation {
     grid-template-areas:
       'title'
       'text'
@@ -265,12 +272,12 @@ h3 {
 }
 
 @media (max-width: 560px) {
-  .hero__actions {
+  .hero__texts__actions {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .hero__next-show {
+  .hero__texts__next-show {
     align-items: center;
   }
 }
