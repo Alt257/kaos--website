@@ -20,7 +20,7 @@
 }
 
 /* Style commun des panneaux / cartes vitrées */
-.hero__texts,
+.hero__info,
 .spotlight,
 .about,
 .construction {
@@ -85,7 +85,7 @@ h3 {
   grid-template-columns: 2fr 1fr;
   grid-template-areas:
     'logo visual'
-    'texts texts';
+    'info info';
   gap: clamp(1rem, 3vw, 1.5rem);
   align-items: end;
 }
@@ -111,8 +111,8 @@ h3 {
   filter: drop-shadow(0 2rem 2.5rem rgba(0, 0, 0, 0.4));
 }
 
-.hero__texts {
-  grid-area: texts;
+.hero__info {
+  grid-area: info;
   display: grid;
   grid-template-areas:
     'news next-show'
@@ -121,11 +121,11 @@ h3 {
   gap: 2.1rem;
 }
 
-.hero__texts__news {
+.hero__info__news {
   grid-area: news;
 }
 
-.hero__texts__presentation {
+.hero__info__presentation {
   grid-area: presentation;
 }
 
@@ -140,14 +140,14 @@ h3 {
   line-height: 1.65;
 }
 
-.hero__texts__next-show {
+.hero__info__next-show {
   grid-area: next-show;
   display: flex;
   flex-direction: column;
   align-items: start;
 }
 
-.hero__texts__actions {
+.hero__info__actions {
   grid-area: actions;
   display: flex;
   flex-wrap: wrap;
@@ -261,23 +261,30 @@ h3 {
 }
 
 @media (max-width: 768px) {
-  .hero__texts__presentation {
+  .hero__content {
     grid-template-areas:
-      'title'
-      'text'
+      'logo'
+      'visual'
+      'info';
+  }
+
+  .hero__info {
+    grid-template-areas:
       'next-show'
+      'news'
+      'presensation'
       'actions';
     gap: 1.2rem;
   }
 }
 
 @media (max-width: 560px) {
-  .hero__texts__actions {
+  .hero__info__actions {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .hero__texts__next-show {
+  .hero__info__next-show {
     align-items: center;
   }
 }

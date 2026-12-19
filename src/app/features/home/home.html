@@ -8,9 +8,9 @@
         <img src="/assets/images/panneau.svg" alt="" />
       </div>
 
-      <div class="hero__texts">
+      <div class="hero__info">
 
-        <section class="hero__texts__news" aria-labelledby="news-title">
+        <section class="hero__info__news" aria-labelledby="news-title">
           <article>
             <p class="section-label">✅️ ˚✧[Reprise en janvier 2027]✧˚ ٩(^ᗜ^ )و ´-</p>
             <h2 id="news-title">Rendez-vous en 2027 !</h2>
@@ -22,7 +22,7 @@
           </article>
         </section>
 
-        <div class="hero__texts__presentation">
+        <div class="hero__info__presentation">
           <p class="presentation__title">Troupe d’improvisation théâtrale</p>
 
           <p class="presentation__text">
@@ -34,7 +34,7 @@
 
         </div>
 
-        <div class="hero__texts__actions">
+        <div class="hero__info__actions">
           <a class="button button--facebook"
              href="https://www.facebook.com/profile.php?id=61579539723839"
              target="_blank"
@@ -52,7 +52,7 @@
         </div>
 
         @if (nextShow(); as show) {
-          <div class="hero__texts__next-show">
+          <div class="hero__info__next-show">
             <p class="section-label">Prochain rendez-vous</p>
             <app-show-card [show]="show" variant="compact" (selected)="onShowSelected($event)" />
           </div>
