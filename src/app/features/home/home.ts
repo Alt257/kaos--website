@@ -19,6 +19,9 @@ export class Home {
 
   protected readonly nextShow = computed(() => this.upcomingShows().at(0));
 
+  protected readonly hasShows = computed(() => this.upcomingShows().length > 0);
+  protected readonly hasNoShows = computed(() => this.upcomingShows().length == 0);
+
   /** Spectacle dont la modale de détail est affichée, `undefined` si aucune. */
   protected readonly selectedShow = signal<Show | undefined>(undefined);
 

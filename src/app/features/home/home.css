@@ -82,7 +82,6 @@ h3 {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 2fr 1fr;
   grid-template-areas:
     'logo visual'
     'info info';
@@ -119,6 +118,13 @@ h3 {
     'presentation presentation'
     'actions actions';
   gap: 2.1rem;
+}
+
+.hero__info--no-next-show {
+  grid-template-areas:
+    'news'
+    'presentation'
+    'actions';
 }
 
 .hero__info__news {
@@ -239,10 +245,9 @@ h3 {
   }
 
   .hero__content {
-    grid-template-columns: 1fr;
     grid-template-areas:
       'logo'
-      'description'
+      'info'
       'visual';
     gap: 2rem;
   }
@@ -261,20 +266,20 @@ h3 {
 }
 
 @media (max-width: 768px) {
-  .hero__content {
-    grid-template-areas:
-      'logo'
-      'visual'
-      'info';
-  }
-
   .hero__info {
     grid-template-areas:
-      'next-show'
       'news'
-      'presensation'
+      'next-show'
+      'presentation'
       'actions';
     gap: 1.2rem;
+  }
+
+  .hero__info--no-next-show {
+    grid-template-areas:
+      'news'
+      'presentation'
+      'actions';
   }
 }
 
