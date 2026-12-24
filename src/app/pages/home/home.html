@@ -8,12 +8,12 @@
         <img src="/assets/images/panneau.svg" alt="" />
       </div>
 
-      <div class="hero__info" [class.hero__info--no-next-show]="hasNoShows()">
+      <div class="hero__info panel" [class.hero__info--no-next-show]="hasNoShows()">
 
         <section class="hero__info__news" aria-labelledby="news-title">
           <article>
             <p class="section-label">✅️ ˚✧[Reprise en janvier 2027]✧˚ ٩(^ᗜ^ )و ´-</p>
-            <h2 id="news-title">Rendez-vous en 2027 !</h2>
+            <h2 class="section-title" id="news-title">Rendez-vous en 2027 !</h2>
             <p>On a adoré jouer pour vous en 2026 ! Merci d'être venu nous voir.</p>
             <p>Le Kabaret K.A.O.S. reprend en janvier 2027 — Toujours 1 fois par mois — j'sais pas vous, mais nous on a
               hâte !</p>
@@ -23,7 +23,7 @@
         </section>
 
         <div class="hero__info__presentation">
-          <p class="presentation__title">Troupe d’improvisation théâtrale</p>
+          <p class="section-label presentation__title">Troupe d’improvisation théâtrale</p>
 
           <p class="presentation__text">
             Une joyeuse dose de <b>K.A.O.S.</b> sur la scène, c'est nous ! <br />
@@ -64,10 +64,10 @@
 
 
   @if (upcomingShows().length > 0) {
-    <section id="every-next-shows" class="spotlight" aria-labelledby="every-next-shows-title">
+    <section id="every-next-shows" class="spotlight panel" aria-labelledby="every-next-shows-title">
       <div>
         <p class="section-label">Tous les rendez-vous</p>
-        <h2 id="every-next-shows-title">Retrouvez-nous sur scène</h2>
+        <h2 class="section-title" id="every-next-shows-title">Retrouvez-nous sur scène</h2>
       </div>
 
       @for (show of upcomingShows(); track show.id) {
@@ -76,9 +76,9 @@
     </section>
   }
 
-  <section id="about" class="about" aria-labelledby="about-title">
+  <section id="about" class="about panel" aria-labelledby="about-title">
     <p class="section-label">Impro, scène & énergie collective</p>
-    <h2 id="about-title">Une troupe qui joue avec l’inattendu</h2>
+    <h2 class="section-title" id="about-title">Une troupe qui joue avec l’inattendu</h2>
 
     <div class="about__grid">
       <article>
@@ -111,7 +111,7 @@
     <app-show-details [show]="show" (closed)="onDetailsClosed()" />
   }
 
-  <section class="construction" aria-label="Statut du site">
+  <section class="construction panel" aria-label="Statut du site">
     <p>🚧 Site en construction — de nouvelles pages arrivent bientôt.</p>
   </section>
 </section>
