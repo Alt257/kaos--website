@@ -91,8 +91,8 @@ describe('Home', () => {
   });
 
   it('liste les spectacles du dépôt et met le premier en « Prochain rendez-vous »', () => {
-    expect(query('.hero__next-show').textContent).toContain('Prochain rendez-vous');
-    expect(query('.hero__next-show #show-card__first--compact')).toBeTruthy();
+    expect(query('.hero__info__next-show').textContent).toContain('Prochain rendez-vous');
+    expect(query('.hero__info__next-show #show-card__first--compact')).toBeTruthy();
     expect(query('#every-next-shows #show-card__first')).toBeTruthy();
     expect(query('#every-next-shows #show-card__second')).toBeTruthy();
   });
@@ -102,7 +102,7 @@ describe('Home', () => {
     fixture = TestBed.createComponent(Home);
     await fixture.whenStable();
 
-    expect(fixture.nativeElement.querySelector('.hero__texts__next-show')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.hero__info__next-show')).toBeNull();
     expect(fixture.nativeElement.querySelector('app-show-card')).toBeNull();
   });
 
@@ -111,7 +111,7 @@ describe('Home', () => {
     const secondShow = SECOND_SHOW;
 
     it('ouvre la modale du prochain spectacle depuis la carte compacte', async () => {
-      await select('.hero__next-show app-show-card');
+      await select('.hero__info__next-show app-show-card');
 
       expect(details()).not.toBeNull();
       expect(query('dialog').getAttribute('aria-labelledby')).toBe(
@@ -142,7 +142,7 @@ describe('Home', () => {
 
   describe('retour du focus', () => {
     it('rend le focus au bouton de la carte compacte à la fermeture', async () => {
-      const button = await select('.hero__next-show app-show-card');
+      const button = await select('.hero__info__next-show app-show-card');
       query<HTMLButtonElement>('.show-details__close').focus();
 
       await closeDetails();
@@ -162,7 +162,7 @@ describe('Home', () => {
   });
 
   describe('blocage du défilement', () => {
-    const cardSelector = '.hero__next-show app-show-card';
+    const cardSelector = '.hero__info__next-show app-show-card';
 
     beforeEach(() => {
       document.body.style.overflow = 'auto';
