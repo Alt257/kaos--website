@@ -4,7 +4,7 @@
 | ---------- | ------------------------------------------------------------------------------ |
 | Type       | Bug                                                                            |
 | Epic       | [KWS-0100](../EPIC.md)                                                         |
-| Page       | Accueil (`features/home`)                                                      |
+| Page       | Accueil (`features/shows`)                                                     |
 | Dépend de  | [KWS-0110](../KWS-0110--show-details-modal/STORY.md) (composant `ShowDetails`) |
 | Priorité   | À définir                                                                      |
 | Estimation | À définir                                                                      |
@@ -17,7 +17,7 @@
 
 - Les dates des spectacles (`src/app/core/shows/shows.data.ts`) sont des instants exacts : `new Date('2026-11-03T19:30-05:00')` = 19:30 à Montréal.
 - Le `DatePipe` les affiche dans le fuseau **du navigateur** : un visiteur en France voit « 4 nov. — 01:30 » au lieu de « 3 nov. — 19:30 ».
-- Affichages concernés : `src/app/features/home/components/show-card/show-card.html` (jour, mois, heure) et `src/app/features/home/components/show-details/show-details.html` (date, début, fin).
+- Affichages concernés : `src/app/features/shows/components/show-card/show-card.html` (jour, mois, heure) et `src/app/features/shows/components/show-details/show-details.html` (date, début, fin).
 - Le `.ics` n'est pas concerné : ses dates sont en UTC (`src/app/core/shows/show-calendar.ts`) et l'agenda du visiteur les convertit correctement.
 - Le `DatePipe` d'Angular n'accepte pas de nom de fuseau IANA (`America/Toronto`), seulement un décalage (`-0500`). Or Montréal passe de `-0500` (hiver) à `-0400` (été) : un décalage fixe serait faux une partie de l'année. Il faut donc calculer le décalage **pour chaque date**.
 

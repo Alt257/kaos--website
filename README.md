@@ -59,10 +59,10 @@ L'application sera accessible sur `http://localhost:4200/`.
 ```
 src/
 ├── app/
-│   ├── home/              # Page d'accueil
-│   ├── public-display/    # Affichage public pendant le spectacle
-│   ├── player-display/    # Affichage pour les joueurs sur scène
-│   └── ...
+│   ├── pages/             # Une page par route (accueil ; écrans de spectacle à venir)
+│   ├── features/          # Blocs fonctionnels : spectacles, actualités, troupe, partage du site
+│   ├── shared/            # Composants d'affichage réutilisés
+│   └── core/              # Domaine, accès aux données, temps réel
 ```
 
 ## Statut

@@ -42,16 +42,16 @@ Alors le défilement est bloqué puis rétabli, et le focus revient sur la carte
 
 ## Plan de commits
 
-- [ ] 1: `docs(architecture)` — cette story et l'ADR 0001.
-- [ ] 2: `test(home)` — réparation des sélecteurs `.hero__info__next-show`.
-- [ ] 3: `refactor(home)` — déplacement de `Home` vers `pages/home/`.
-- [ ] 4: `refactor(styles)` — classes globales `.panel`, `.section-label` et `.section-title`.
-- [ ] 5: `refactor(shows)` — feature `shows`.
-- [ ] 6: `feat(shared)` — `marked` et `RichText`.
-- [ ] 7: `refactor(news)` — feature `news`.
-- [ ] 8: `refactor(troupe)` — feature `troupe`.
-- [ ] 9: `refactor(share-site)` — feature `share-site`.
-- [ ] 10: `docs` — `CLAUDE.md`, `README.md` et chemins de KWS-0120.
+- [x] 1: `docs(architecture)` — cette story et l'ADR 0001.
+- [x] 2: `test(home)` — réparation des sélecteurs `.hero__info__next-show`.
+- [x] 3: `refactor(home)` — déplacement de `Home` vers `pages/home/`.
+- [x] 4: `refactor(styles)` — classes globales `.panel`, `.section-label` et `.section-title`.
+- [x] 5: `refactor(shows)` — feature `shows`.
+- [x] 6: `feat(shared)` — `marked` et `RichText`.
+- [x] 7: `refactor(news)` — feature `news`.
+- [x] 8: `refactor(troupe)` — feature `troupe`.
+- [x] 9: `refactor(share-site)` — feature `share-site`.
+- [x] 10: `docs` — `CLAUDE.md`, `README.md` et chemins de KWS-0120.
 
 ## Hors périmètre
 
