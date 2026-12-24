@@ -1,0 +1,10 @@
+<section aria-labelledby="news-title">
+  <article>
+    <p class="section-label">{{ news().label }}</p>
+    <h2 class="section-title" id="news-title">{{ news().title }}</h2>
+    <app-rich-text [markdown]="news().body" />
+    @if (news().emojis; as emojis) {
+      <p class="news-article__emojis">{{ emojis }}</p>
+    }
+  </article>
+</section>
