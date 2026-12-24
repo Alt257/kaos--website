@@ -1,9 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { QrFab } from './qr-fab';
+import { ShareSite } from './share-site';
 
-describe('QrFab', () => {
-  let fixture: ComponentFixture<QrFab>;
-  let component: QrFab;
+describe('ShareSite', () => {
+  let fixture: ComponentFixture<ShareSite>;
 
   const getFabButton = (): HTMLButtonElement | null =>
     fixture.nativeElement.querySelector('.qr-fab-btn');
@@ -21,11 +20,10 @@ describe('QrFab', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [QrFab],
+      imports: [ShareSite],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(QrFab);
-    component = fixture.componentInstance;
+    fixture = TestBed.createComponent(ShareSite);
     await fixture.whenStable();
   });
 
@@ -142,11 +140,10 @@ describe('QrFab', () => {
     await fixture.whenStable();
 
     const copyBtn = getCopyButton();
-    await component.copyUrl();
-    fixture.detectChanges();
-    await fixture.whenStable();
+    copyBtn?.click();
 
+    // La copie est asynchrone : on attend sa confirmation à l'écran.
+    await vi.waitFor(() => expect(copyBtn?.textContent).toContain('Lien copié'));
     expect(copiedText).toBe('https://kaos-impro.fr');
-    expect(copyBtn?.textContent).toContain('Lien copié');
   });
 });

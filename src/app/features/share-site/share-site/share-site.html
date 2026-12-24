@@ -1,0 +1,10 @@
+<app-qr-fab [expanded]="isOpen()" (pressed)="openModal()" />
+
+@if (isOpen()) {
+  <app-qr-dialog
+    [url]="effectiveUrl()"
+    [copied]="copied()"
+    (closed)="closeModal()"
+    (copyRequested)="copyUrl()"
+  />
+}

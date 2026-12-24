@@ -1,14 +1,16 @@
 import { Component, computed, HostListener, inject, input, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
-import { QrCode } from '../qr-code/qr-code';
 
+import { QrDialog } from '../components/qr-dialog/qr-dialog';
+import { QrFab } from '../components/qr-fab/qr-fab';
+
+/** Partage du site : bouton flottant, QR code et copie de l'URL. */
 @Component({
-  selector: 'app-qr-fab',
-  templateUrl: './qr-fab.html',
-  styleUrl: './qr-fab.css',
-  imports: [QrCode],
+  selector: 'app-share-site',
+  templateUrl: './share-site.html',
+  imports: [QrDialog, QrFab],
 })
-export class QrFab {
+export class ShareSite {
   private readonly document = inject(DOCUMENT);
 
   /**
@@ -16,11 +18,6 @@ export class QrFab {
    * If omitted, defaults to the current page origin or full href.
    */
   readonly url = input<string | null>(null);
-
-  /**
-   * Accessible label for the FAB button.
-   */
-  readonly fabLabel = input<string>('Afficher le QR code du site');
 
   protected readonly isOpen = signal(false);
   protected readonly copied = signal(false);
@@ -38,11 +35,11 @@ export class QrFab {
     return 'https://kaos-impro.fr';
   });
 
-  openModal(): void {
+  protected openModal(): void {
     this.isOpen.set(true);
   }
 
-  closeModal(): void {
+  protected closeModal(): void {
     this.isOpen.set(false);
     this.copied.set(false);
     if (this.copyTimeoutId) {
@@ -51,20 +48,14 @@ export class QrFab {
     }
   }
 
-  onBackdropClick(event: MouseEvent): void {
-    if (event.target === event.currentTarget) {
-      this.closeModal();
-    }
-  }
-
   @HostListener('document:keydown.escape')
-  onEscape(): void {
+  protected onEscape(): void {
     if (this.isOpen()) {
       this.closeModal();
     }
   }
 
-  async copyUrl(): Promise<void> {
+  protected async copyUrl(): Promise<void> {
     const urlToCopy = this.effectiveUrl();
     try {
       const win = this.document.defaultView;

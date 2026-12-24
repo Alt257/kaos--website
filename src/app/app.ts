@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { QrFab } from './shared/components/qr-fab/qr-fab';
+import { ShareSite } from './features/share-site/share-site/share-site';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, QrFab],
+  imports: [RouterOutlet, ShareSite],
   templateUrl: './app.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.css',
