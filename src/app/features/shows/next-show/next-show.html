@@ -1,0 +1,4 @@
+@if (store.nextShow(); as show) {
+  <p class="section-label">Prochain rendez-vous</p>
+  <app-show-card [show]="show" variant="compact" (selected)="store.select($event)" />
+}

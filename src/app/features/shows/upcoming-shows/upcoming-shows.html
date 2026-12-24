@@ -1,0 +1,16 @@
+@if (store.hasShows()) {
+  <section
+    id="every-next-shows"
+    class="upcoming-shows panel"
+    aria-labelledby="every-next-shows-title"
+  >
+    <div>
+      <p class="section-label">Tous les rendez-vous</p>
+      <h2 class="section-title" id="every-next-shows-title">Retrouvez-nous sur scène</h2>
+    </div>
+
+    @for (show of store.upcomingShows(); track show.id) {
+      <app-show-card [show]="show" (selected)="store.select($event)" />
+    }
+  </section>
+}

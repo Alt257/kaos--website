@@ -1,0 +1,3 @@
+@if (store.selectedShow(); as show) {
+  <app-show-details [show]="show" (closed)="onClosed()" (addToCalendar)="downloadCalendar(show)" />
+}

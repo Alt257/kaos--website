@@ -3,8 +3,8 @@ import localeFr from '@angular/common/locales/fr';
 import { LOCALE_ID } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { toICalendar } from '../../../../core/shows/show-calendar';
 import { aShow, aVenue } from '../../../../core/shows/testing/show.fixtures';
+import { stubDialog } from '../../testing/stub-dialog';
 import { ShowDetails } from './show-details';
 
 // Date locale sans décalage : le DatePipe affiche dans le fuseau de la machine.
@@ -26,30 +26,6 @@ const SHOW = aShow({
 });
 
 registerLocaleData(localeFr, 'fr');
-
-/**
- * jsdom n'implémente pas `showModal()` / `close()` : `showModal` pose l'attribut `open`,
- * `close` le retire et dispatche `close`, comme le navigateur.
- */
-function stubDialog(): () => void {
-  const prototype = HTMLDialogElement.prototype;
-  const { showModal, close } = prototype;
-
-  prototype.showModal = vi.fn(function (this: HTMLDialogElement) {
-    this.setAttribute('open', '');
-  });
-  prototype.close = vi.fn(function (this: HTMLDialogElement) {
-    if (this.hasAttribute('open')) {
-      this.removeAttribute('open');
-      this.dispatchEvent(new Event('close'));
-    }
-  });
-
-  return () => {
-    prototype.showModal = showModal;
-    prototype.close = close;
-  };
-}
 
 describe('ShowDetails', () => {
   let fixture: ComponentFixture<ShowDetails>;
@@ -174,64 +150,17 @@ describe('ShowDetails', () => {
     });
   });
 
-  describe('ajout à l’agenda', () => {
-    const OBJECT_URL = 'blob:http://localhost/kaos-ics';
-    const button = () => query<HTMLButtonElement>('.show-details__actions .button--primary');
+  it("émet la demande d'ajout à l'agenda au clic sur le bouton", () => {
+    let requests = 0;
+    fixture.componentInstance.addToCalendar.subscribe(() => requests++);
+    const button = query<HTMLButtonElement>('.show-details__actions .button--primary');
 
-    let createObjectURL: ReturnType<typeof vi.fn<(blob: Blob) => string>>;
-    let revokeObjectURL: ReturnType<typeof vi.fn<(url: string) => void>>;
-    let clickedLinks: HTMLAnchorElement[];
+    expect(button.type).toBe('button');
+    expect(button.textContent?.trim()).toBe('Ajouter à mon agenda');
 
-    beforeEach(() => {
-      // Seule l'horloge `Date` est simulée : DTSTAMP est ainsi reproductible.
-      vi.useFakeTimers({ toFake: ['Date'] });
-      vi.setSystemTime(new Date('2026-10-01T12:00:00Z'));
+    button.click();
 
-      // `URL.createObjectURL` / `revokeObjectURL` sont absents de jsdom.
-      createObjectURL = vi.fn<(blob: Blob) => string>(() => OBJECT_URL);
-      revokeObjectURL = vi.fn<(url: string) => void>();
-      vi.stubGlobal(
-        'URL',
-        Object.assign(class extends URL {}, { createObjectURL, revokeObjectURL }),
-      );
-
-      clickedLinks = [];
-      vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
-        this: HTMLAnchorElement,
-      ) {
-        clickedLinks.push(this);
-      });
-    });
-
-    afterEach(() => {
-      vi.useRealTimers();
-      vi.unstubAllGlobals();
-      vi.restoreAllMocks();
-    });
-
-    it('affiche le bouton « Ajouter à mon agenda »', () => {
-      expect(button().type).toBe('button');
-      expect(button().classList).toContain('button');
-      expect(button().textContent?.trim()).toBe('Ajouter à mon agenda');
-    });
-
-    it('télécharge le fichier .ics du spectacle', async () => {
-      button().click();
-
-      expect(createObjectURL).toHaveBeenCalledOnce();
-      const [blob] = createObjectURL.mock.calls[0];
-      expect(blob).toBeInstanceOf(Blob);
-      expect(blob.type).toBe('text/calendar;charset=utf-8');
-      expect(await blob.text()).toBe(toICalendar(SHOW));
-
-      expect(clickedLinks).toHaveLength(1);
-      const [link] = clickedLinks;
-      expect(link.getAttribute('href')).toBe(OBJECT_URL);
-      expect(link.getAttribute('download')).toBe(`kaos-${SHOW.id}.ics`);
-      expect(link.isConnected).toBe(false);
-
-      expect(revokeObjectURL).toHaveBeenCalledExactlyOnceWith(OBJECT_URL);
-    });
+    expect(requests).toBe(1);
   });
 
   describe('carte', () => {

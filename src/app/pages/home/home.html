@@ -8,7 +8,7 @@
         <img src="/assets/images/panneau.svg" alt="" />
       </div>
 
-      <div class="hero__info panel" [class.hero__info--no-next-show]="hasNoShows()">
+      <div class="hero__info panel" [class.hero__info--no-next-show]="!hasShows()">
 
         <section class="hero__info__news" aria-labelledby="news-title">
           <article>
@@ -51,32 +51,17 @@
           <a class="button button--secondary" href="#about">Découvrir la troupe</a>
         </div>
 
-        @if (nextShow(); as show) {
-          <div class="hero__info__next-show">
-            <p class="section-label">Prochain rendez-vous</p>
-            <app-show-card [show]="show" variant="compact" (selected)="onShowSelected($event)" />
-          </div>
+        @if (hasShows()) {
+          <app-next-show class="hero__info__next-show" />
         }
 
       </div>
     </div>
   </div>
 
+  <app-upcoming-shows class="home__section" />
 
-  @if (upcomingShows().length > 0) {
-    <section id="every-next-shows" class="spotlight panel" aria-labelledby="every-next-shows-title">
-      <div>
-        <p class="section-label">Tous les rendez-vous</p>
-        <h2 class="section-title" id="every-next-shows-title">Retrouvez-nous sur scène</h2>
-      </div>
-
-      @for (show of upcomingShows(); track show.id) {
-        <app-show-card [show]="show" (selected)="onShowSelected($event)" />
-      }
-    </section>
-  }
-
-  <section id="about" class="about panel" aria-labelledby="about-title">
+  <section id="about" class="home__section about panel" aria-labelledby="about-title">
     <p class="section-label">Impro, scène & énergie collective</p>
     <h2 class="section-title" id="about-title">Une troupe qui joue avec l’inattendu</h2>
 
@@ -107,11 +92,9 @@
     </div>
   </section>
 
-  @if (selectedShow(); as show) {
-    <app-show-details [show]="show" (closed)="onDetailsClosed()" />
-  }
+  <app-show-details-dialog />
 
-  <section class="construction panel" aria-label="Statut du site">
+  <section class="home__section construction panel" aria-label="Statut du site">
     <p>🚧 Site en construction — de nouvelles pages arrivent bientôt.</p>
   </section>
 </section>
