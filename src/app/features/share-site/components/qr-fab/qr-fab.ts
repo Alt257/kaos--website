@@ -7,8 +7,6 @@ import { Component, input, output } from '@angular/core';
   styleUrl: './qr-fab.css',
 })
 export class QrFab {
-  /** Libellé accessible du bouton. */
-  readonly label = input<string>('Afficher le QR code du site');
   /** `true` quand la modale associée est ouverte. */
   readonly expanded = input.required<boolean>();
   readonly pressed = output<void>();

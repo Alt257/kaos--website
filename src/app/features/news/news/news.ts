@@ -7,7 +7,7 @@ import { CURRENT_NEWS } from '../news.data';
 @Component({
   selector: 'app-news',
   imports: [NewsArticle],
-  template: `<app-news-article [news]="news" />`,
+  templateUrl: './news.html',
 })
 export class News {
   protected readonly news = CURRENT_NEWS;

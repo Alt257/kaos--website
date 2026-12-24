@@ -11,16 +11,8 @@ const parser = new Marked({ breaks: true });
  */
 @Component({
   selector: 'app-rich-text',
-  template: `<div class="rich-text" [innerHTML]="html()"></div>`,
-  styles: `
-    app-rich-text {
-      display: block;
-    }
-
-    .rich-text p {
-      margin-top: 0;
-    }
-  `,
+  templateUrl: './rich-text.html',
+  styleUrl: './rich-text.css',
   encapsulation: ViewEncapsulation.None,
 })
 export class RichText {

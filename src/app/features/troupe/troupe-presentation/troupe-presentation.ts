@@ -7,7 +7,7 @@ import { TROUPE_PRESENTATION } from '../troupe.data';
 @Component({
   selector: 'app-troupe-presentation',
   imports: [PresentationText],
-  template: `<app-presentation-text [presentation]="presentation" />`,
+  templateUrl: './troupe-presentation.html',
 })
 export class TroupePresentation {
   protected readonly presentation = TROUPE_PRESENTATION;

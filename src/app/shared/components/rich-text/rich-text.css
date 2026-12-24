@@ -1,0 +1,7 @@
+app-rich-text {
+  display: block;
+}
+
+.rich-text p {
+  margin-top: 0;
+}
