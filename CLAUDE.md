@@ -71,7 +71,7 @@ Pas de lint configuré. Formatage par **Prettier** (`printWidth: 100`, `singleQu
 
   `pages/public-display/` (écran public) et `pages/player-display/` (écran joueurs) restent à créer.
 - **Dépendances à sens unique** : `pages → features → shared → core`, en pouvant sauter des niveaux. Une page n'importe pas une autre page, une feature n'importe pas une autre feature ; ce que deux features partagent descend dans `core/` (logique) ou `shared/` (affichage). `App` peut importer pages et features. `shared/` n'importe que des types de `core/`. Aucun outil ne le vérifie. Pourquoi : `docs/adr/0001-pages-features-shared.md`.
-- **Page** : place les features et fournit leurs stores (`providers`), sans logique métier. Exception assumée : `Home` lit `ShowsStore.hasShows` pour la grille du hero.
+- **Page** : place les features et fournit leurs stores (`providers`), sans logique métier. Exception assumée : `Home` lit `ShowsStore.hasShows` pour la mise en page du hero (grille et cellule du prochain spectacle).
 - **Feature** : au moins un composant smart (données, état, effets) et un dumb (affichage), même si le contenu est statique. L'état partagé entre ses composants vit dans un store de la feature (`features/shows/shows-store.ts`).
 - **Dumb component** : inputs, outputs et état visuel seulement. Autorisés : types du domaine, `DatePipe`, `DomSanitizer`. Interdits : service de `core/` ou de feature, navigation, téléchargement, presse-papier — il émet un output, le smart agit.
 - **`shared/`** : un composant n'y entre qu'à son deuxième consommateur réel.
