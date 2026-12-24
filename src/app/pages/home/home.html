@@ -12,17 +12,7 @@
 
         <app-news class="hero__info__news" />
 
-        <div class="hero__info__presentation">
-          <p class="section-label presentation__title">Troupe d’improvisation théâtrale</p>
-
-          <p class="presentation__text">
-            Une joyeuse dose de <b>K.A.O.S.</b> sur la scène, c'est nous ! <br />
-            <!--          Une troupe née de l'envie de bousculer les codes habituels de l'impro. <br/>-->
-            Tous les mois au café « la Brassée » retrouvez notre show récurrent : <b>le Kabaret K.A.O.S. !</b>
-            <br />Spectacle en 2 parties de 45 minutes — un cabaret d'impro avec une surprise en 2ième partie !
-          </p>
-
-        </div>
+        <app-troupe-presentation class="hero__info__presentation" />
 
         <div class="hero__info__actions">
           <a class="button button--facebook"
@@ -51,36 +41,7 @@
 
   <app-upcoming-shows class="home__section" />
 
-  <section id="about" class="home__section about panel" aria-labelledby="about-title">
-    <p class="section-label">Impro, scène & énergie collective</p>
-    <h2 class="section-title" id="about-title">Une troupe qui joue avec l’inattendu</h2>
-
-    <div class="about__grid">
-      <article>
-        <h3>🎭 Un(e) animateur(ice) surprise à chaque fois</h3>
-        <p>
-          Chaque membre du K.A.O.S. a la possibilité d'annimer notre cabaret mensuel et créer son
-          concept pour la 2ieme partie.
-        </p>
-      </article>
-
-      <article>
-        <h3>⚡ Un spectacle vivant !</h3>
-        <p>
-          La troupe est née de l'envie de bousculer les codes habituels de l'impro — vous serez prévenus !<br>
-          ⚠️ ATTENTION – Risque de débordement créatif ! ⚠️ <br>
-        </p>
-      </article>
-
-      <article>
-        <h3>🤝 Une invitation au public</h3>
-        <p>
-          Le public a non seulement un rôle à jouer pour influencer les improvisations mais
-          peut aussi être invité à monter sur scène pour participer avec respect et bienveillance.
-        </p>
-      </article>
-    </div>
-  </section>
+  <app-troupe-about class="home__section" />
 
   <app-show-details-dialog />
 

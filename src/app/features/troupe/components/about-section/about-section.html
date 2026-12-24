@@ -1,0 +1,13 @@
+<section id="about" class="about-section panel" aria-labelledby="about-title">
+  <p class="section-label about-section__label">{{ about().label }}</p>
+  <h2 class="section-title" id="about-title">{{ about().title }}</h2>
+
+  <div class="about-section__grid">
+    @for (highlight of about().highlights; track highlight.title) {
+      <article class="about-section__highlight">
+        <h3 class="about-section__highlight-title">{{ highlight.title }}</h3>
+        <app-rich-text class="about-section__highlight-body" [markdown]="highlight.body" />
+      </article>
+    }
+  </div>
+</section>

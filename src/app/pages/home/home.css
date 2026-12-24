@@ -26,22 +26,7 @@
 }
 
 /* ==========================================================================
-   2. Typographie & Titres génériques
-   ========================================================================== */
-
-h3,
-p {
-  margin-top: 0;
-}
-
-h3 {
-  margin-bottom: 0.65rem;
-  color: #ffd3a1;
-  font-size: 1.2rem;
-}
-
-/* ==========================================================================
-   3. Section Hero (Bannière d'accueil)
+   2. Section Hero (Bannière d'accueil)
    ========================================================================== */
 
 .hero__content {
@@ -101,17 +86,6 @@ h3 {
   grid-area: presentation;
 }
 
-.presentation__title {
-  grid-area: title;
-  font-size: 1.4rem;
-}
-
-.presentation__text {
-  grid-area: text;
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
-  line-height: 1.65;
-}
-
 .hero__info__next-show {
   grid-area: next-show;
 }
@@ -125,7 +99,7 @@ h3 {
 }
 
 /* ==========================================================================
-   4. Boutons & Liens d'action
+   3. Boutons & Liens d'action
    ========================================================================== */
 
 .button--facebook {
@@ -155,29 +129,7 @@ h3 {
 }
 
 /* ==========================================================================
-   6. Section À propos (About)
-   ========================================================================== */
-
-.about p,
-.construction p {
-  line-height: 1.7;
-}
-
-.about__grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-
-.about__grid article {
-  padding: 1.25rem;
-  border-radius: 1.25rem;
-  background: rgba(255, 255, 255, 0.06);
-}
-
-/* ==========================================================================
-   7. Section Chantier (Construction)
+   4. Section Chantier (Construction)
    ========================================================================== */
 
 .construction {
@@ -185,12 +137,13 @@ h3 {
 }
 
 .construction p {
-  margin-bottom: 0;
+  margin: 0;
   font-weight: 700;
+  line-height: 1.7;
 }
 
 /* ==========================================================================
-   8. Responsive & Media Queries
+   5. Responsive & Media Queries
    ========================================================================== */
 
 @media (max-width: 840px) {
@@ -212,10 +165,6 @@ h3 {
 
   .hero__visual img {
     width: min(82vw, 360px);
-  }
-
-  .about__grid {
-    grid-template-columns: 1fr;
   }
 }
 
