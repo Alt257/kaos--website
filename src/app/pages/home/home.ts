@@ -3,8 +3,8 @@ import { Component, computed, DestroyRef, effect, inject, signal, viewChild } fr
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Show } from '../../core/shows/show';
 import { ShowRepository } from '../../core/shows/show-repository';
-import { ShowCard } from './components/show-card/show-card';
-import { ShowDetails } from './components/show-details/show-details';
+import { ShowCard } from '../../features/home/components/show-card/show-card';
+import { ShowDetails } from '../../features/home/components/show-details/show-details';
 
 @Component({
   selector: 'app-home',
